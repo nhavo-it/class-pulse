@@ -10,6 +10,13 @@ import type {
 
 type EventListener<K extends BroadcastEventName> = (payload: RoomBroadcastEvents[K]) => void;
 
+export interface HostDbChangeCallbacks {
+  onWordResponseInsert?: (row: Record<string, unknown>) => void;
+  onStickyNoteChange?: (row: Record<string, unknown>) => void;
+  onQaQuestionChange?: (row: Record<string, unknown>) => void;
+  onBuzzerPressInsert?: (row: Record<string, unknown>) => void;
+}
+
 export interface RoomTransportOptions {
   roomId: string;
   role: "teacher" | "student";
@@ -17,6 +24,7 @@ export interface RoomTransportOptions {
   displayName: string;
   onConnectionChange?: (state: ConnectionState) => void;
   onPresenceChange?: (members: PresenceMember[]) => void;
+  hostDbCallbacks?: HostDbChangeCallbacks;
 }
 
 /**
@@ -29,6 +37,7 @@ export class RoomRealtimeTransport {
   private readonly options: RoomTransportOptions;
   private readonly listeners = new Map<BroadcastEventName, Set<EventListener<BroadcastEventName>>>();
   private supabaseChannel: RealtimeChannel | null = null;
+  private hostDbChannel: RealtimeChannel | null = null;
   private localChannel: BroadcastChannel | null = null;
   private presenceMap = new Map<string, PresenceMember>();
   private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
@@ -162,6 +171,70 @@ export class RoomRealtimeTransport {
     });
 
     this.supabaseChannel = channel;
+
+    // Kênh Postgres Changes CHỈ dành riêng cho Giáo viên (Projector) để tránh RLS fan-out tới 300 HS
+    if (this.options.role === "teacher" && this.options.hostDbCallbacks) {
+      const dbChan = supabase
+        .channel(`room:${this.options.roomId}:host-db`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "activity_responses",
+            filter: `room_id=eq.${this.options.roomId}`,
+          },
+          (payload) => {
+            this.options.hostDbCallbacks?.onWordResponseInsert?.(
+              payload.new as Record<string, unknown>
+            );
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "sticky_notes",
+            filter: `room_id=eq.${this.options.roomId}`,
+          },
+          (payload) => {
+            this.options.hostDbCallbacks?.onStickyNoteChange?.(
+              payload.new as Record<string, unknown>
+            );
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "qa_questions",
+            filter: `room_id=eq.${this.options.roomId}`,
+          },
+          (payload) => {
+            this.options.hostDbCallbacks?.onQaQuestionChange?.(
+              payload.new as Record<string, unknown>
+            );
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "buzzer_presses",
+          },
+          (payload) => {
+            this.options.hostDbCallbacks?.onBuzzerPressInsert?.(
+              payload.new as Record<string, unknown>
+            );
+          }
+        )
+        .subscribe();
+
+      this.hostDbChannel = dbChan;
+    }
   }
 
   private scheduleReconnect() {
@@ -295,6 +368,12 @@ export class RoomRealtimeTransport {
       const supabase = getSupabaseBrowserClient();
       supabase?.removeChannel(this.supabaseChannel);
       this.supabaseChannel = null;
+    }
+
+    if (this.hostDbChannel) {
+      const supabase = getSupabaseBrowserClient();
+      supabase?.removeChannel(this.hostDbChannel);
+      this.hostDbChannel = null;
     }
   }
 }

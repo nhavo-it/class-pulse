@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  AlertCircle,
   ArrowLeft,
   ExternalLink,
+  LogOut,
   Plus,
   Presentation,
   QrCode,
@@ -13,34 +15,75 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import { createDemoRoom, listDemoRooms } from "@/lib/realtime/demo-store";
+import { createTeacherRoom, fetchTeacherRooms } from "@/lib/data/room-repository";
 import type { RoomInfo } from "@/lib/realtime/types";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { isDemoMode } from "@/lib/supabase/env";
 
 export default function TeacherDashboardPage() {
   const router = useRouter();
   const [rooms, setRooms] = useState<RoomInfo[]>([]);
+  const [loading, setLoading] = useState(true);
   const [newTitle, setNewTitle] = useState("");
   const [creating, setCreating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [teacherEmail, setTeacherEmail] = useState<string | null>(null);
+
+  const demo = isDemoMode();
 
   useEffect(() => {
-    setRooms(listDemoRooms());
-  }, []);
+    let active = true;
+    async function init() {
+      try {
+        if (!demo) {
+          const supabase = getSupabaseBrowserClient();
+          const { data } = (await supabase?.auth.getUser()) ?? { data: { user: null } };
+          if (active && data.user?.email) {
+            setTeacherEmail(data.user.email);
+          }
+        }
+        const list = await fetchTeacherRooms();
+        if (active) setRooms(list);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    init();
+    return () => {
+      active = false;
+    };
+  }, [demo]);
 
-  const handleCreateRoom = (e: React.FormEvent) => {
+  const handleCreateRoom = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     setCreating(true);
-    const created = createDemoRoom(newTitle || "Tiết học tương tác");
-    setRooms(listDemoRooms());
-    setNewTitle("");
-    setCreating(false);
-    router.push(`/projector/${created.id}`);
+    try {
+      const created = await createTeacherRoom(newTitle || "Tiết học tương tác");
+      setNewTitle("");
+      router.push(`/projector/${created.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể tạo phòng học mới.");
+      setCreating(false);
+    }
   };
 
-  const handleQuickDemo = () => {
-    const created = createDemoRoom("Lớp 10A1 — Khởi động & Ôn tập");
-    setRooms(listDemoRooms());
-    router.push(`/projector/${created.id}`);
+  const handleQuickDemo = async () => {
+    setError(null);
+    setCreating(true);
+    try {
+      const created = await createTeacherRoom("Lớp 10A1 — Khởi động & Ôn tập");
+      router.push(`/projector/${created.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể tạo phòng mẫu.");
+      setCreating(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    const supabase = getSupabaseBrowserClient();
+    await supabase?.auth.signOut();
+    router.push("/login");
   };
 
   return (
@@ -62,22 +105,39 @@ export default function TeacherDashboardPage() {
               <div>
                 <h1 className="text-lg font-bold leading-tight">ClassPulse — Giáo viên</h1>
                 <p className="text-xs text-slate-400">
-                  {isDemoMode()
+                  {demo
                     ? "Chế độ Local Demo Realtime (đa tab trình duyệt)"
-                    : "Đã kết nối Supabase Cloud Realtime"}
+                    : teacherEmail
+                    ? `Google: ${teacherEmail}`
+                    : "Đã kết nối Supabase Cloud"}
                 </p>
               </div>
             </div>
           </div>
-          <Link
-            href="/join"
-            target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
-          >
-            <QrCode className="h-4 w-4 text-sky-400" />
-            Mở tab Học sinh
-            <ExternalLink className="h-3.5 w-3.5 opacity-70" />
-          </Link>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/join"
+              target="_blank"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
+            >
+              <QrCode className="h-4 w-4 text-sky-400" />
+              Mở tab Học sinh
+              <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+            </Link>
+
+            {!demo && (
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                title="Đăng xuất tài khoản Google"
+              >
+                <LogOut className="h-4 w-4 text-rose-400" />
+                Đăng xuất
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
@@ -94,8 +154,8 @@ export default function TeacherDashboardPage() {
                 Tạo phòng học mã PIN 6 số mới
               </h2>
               <p className="mt-2 text-sm text-slate-300">
-                Tự động sinh mã PIN & QR Code. Chuyển đổi linh hoạt giữa Word Cloud, Vòng quay may mắn và
-                Live Quiz mà học sinh không phải quét lại mã.
+                Tự động sinh mã PIN & QR Code. Chuyển đổi linh hoạt trọn bộ 10 công cụ tương tác
+                lớp học mà học sinh không phải quét lại mã.
               </p>
             </div>
 
@@ -114,17 +174,24 @@ export default function TeacherDashboardPage() {
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500 disabled:opacity-50"
               >
                 <Plus className="h-5 w-5" />
-                Tạo & Chiếu ngay
+                {creating ? "Đang tạo..." : "Tạo & Chiếu ngay"}
               </button>
             </form>
           </div>
+
+          {error && (
+            <div className="mt-4 flex items-center gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
         </section>
 
         {/* Active Rooms List */}
         <section className="mt-10">
           <div className="mb-5 flex items-center justify-between">
             <h3 className="text-lg font-bold text-white">Phòng học gần đây ({rooms.length})</h3>
-            {rooms.length === 0 && (
+            {!loading && rooms.length === 0 && (
               <button
                 type="button"
                 onClick={handleQuickDemo}
@@ -135,18 +202,23 @@ export default function TeacherDashboardPage() {
             )}
           </div>
 
-          {rooms.length === 0 ? (
+          {loading ? (
+            <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-12 text-center text-sm text-slate-400">
+              Đang tải danh sách phòng học...
+            </div>
+          ) : rooms.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-slate-800 bg-slate-900/40 p-12 text-center">
               <Presentation className="mx-auto h-12 w-12 text-slate-600" />
               <p className="mt-4 text-base font-semibold text-slate-300">
                 Chưa có phòng học nào được tạo
               </p>
               <p className="mt-1 text-sm text-slate-500">
-                Nhập tên tiết học ở trên hoặc bấm nút bên dưới để mở thử ngay Màn hình Máy chiếu.
+                Nhập tên tiết học ở trên hoặc bấm nút bên dưới để mở ngay Màn hình Máy chiếu.
               </p>
               <button
                 type="button"
                 onClick={handleQuickDemo}
+                disabled={creating}
                 className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-slate-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-700"
               >
                 <Sparkles className="h-4 w-4 text-amber-400" />

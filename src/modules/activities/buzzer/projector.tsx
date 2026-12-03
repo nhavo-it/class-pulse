@@ -3,21 +3,23 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { BellRing, Lock, Play, RotateCcw, ShieldCheck, Zap } from "lucide-react";
-import { generateId } from "@/lib/utils";
+import { openBuzzerRoundDb } from "@/lib/data/room-repository";
 import type { ProjectorActivityProps } from "../types";
 
 export default function BuzzerProjector({
+  room,
   buzzerState,
   onBuzzerStateChange,
   onlineStudents,
 }: ProjectorActivityProps) {
   const [autoLockOnFirst, setAutoLockOnFirst] = useState(false);
 
-  const handleOpenRound = () => {
+  const handleOpenRound = async () => {
+    const round = await openBuzzerRoundDb(room.id);
     onBuzzerStateChange({
-      roundId: generateId(),
+      roundId: round.roundId,
       status: "open",
-      unlockedAt: Date.now(),
+      unlockedAt: round.unlockedAt,
       presses: [],
     });
   };

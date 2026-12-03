@@ -21,8 +21,8 @@ import {
   DEFAULT_WHEEL_NAMES,
   getDemoGroupingHistory,
   getDemoWheelNames,
-  saveDemoGroupingHistory,
 } from "@/lib/realtime/demo-store";
+import { persistGroupingRecord } from "@/lib/data/room-repository";
 import { generateId } from "@/lib/utils";
 import type { ProjectorActivityProps } from "../types";
 
@@ -74,7 +74,7 @@ export default function GroupMakerProjector({
     };
     const nextHistory = [newRecord, ...history].slice(0, 12);
     setHistory(nextHistory);
-    saveDemoGroupingHistory(room.id, nextHistory);
+    void persistGroupingRecord(room.id, newRecord, nextHistory);
 
     onPublishedGroupsChange({
       publishedAt: Date.now(),
@@ -110,7 +110,7 @@ export default function GroupMakerProjector({
 
   const handleClearHistory = () => {
     setHistory([]);
-    saveDemoGroupingHistory(room.id, []);
+    void persistGroupingRecord(room.id, { id: generateId(), createdAt: Date.now(), groups: [] }, []);
   };
 
   return (

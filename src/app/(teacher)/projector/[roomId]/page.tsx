@@ -26,15 +26,13 @@ import {
 } from "lucide-react";
 import { soundManager } from "@/lib/audio/sound-manager";
 import {
-  getDemoQaQuestions,
-  getDemoRoomById,
-  getDemoStickyNotes,
-  getDemoWords,
-  saveDemoQaQuestions,
-  saveDemoStickyNotes,
-  saveDemoWords,
-  updateDemoRoomActivity,
-} from "@/lib/realtime/demo-store";
+  kickParticipant,
+  loadRoomHydration,
+  persistQaSnapshot,
+  persistStickySnapshot,
+  persistWordEntriesSnapshot,
+  switchRoomActivity,
+} from "@/lib/data/room-repository";
 import { RoomRealtimeTransport } from "@/lib/realtime/room-transport";
 import type {
   ActivityType,
@@ -57,6 +55,7 @@ import { generateId, getAppBaseUrl } from "@/lib/utils";
 import { ACTIVITY_LIST, ACTIVITY_REGISTRY } from "@/modules/activities/registry";
 import type { ProjectorActivityProps } from "@/modules/activities/types";
 import { ClassroomUtilitiesOverlay } from "@/components/projector-ui/classroom-utilities-overlay";
+import { ParticipantsDrawer } from "@/components/projector-ui/participants-drawer";
 import { QrJoinModal } from "@/components/projector-ui/qr-modal";
 
 const INITIAL_QUIZ_STATE: QuizRuntimeState = {
@@ -143,9 +142,12 @@ export default function ProjectorRoomPage({
   const [timerSync, setTimerSync] = useState<TimerSyncPayload | null>(null);
 
   const [qrOpen, setQrOpen] = useState(false);
+  const [participantsOpen, setParticipantsOpen] = useState(false);
+  const [loadingRoom, setLoadingRoom] = useState(true);
   const [soundMuted, setSoundMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
+  const activityIdsRef = useRef<Partial<Record<ActivityType, string>>>({});
   const transportRef = useRef<RoomRealtimeTransport | null>(null);
   const latestStateRef = useRef({
     activeType,
@@ -195,16 +197,25 @@ export default function ProjectorRoomPage({
     timerSync,
   ]);
 
-  // Load room & initial persisted items
+  // Load room & initial persisted items (Supabase Production hoặc Local Demo)
   useEffect(() => {
-    const found = getDemoRoomById(roomId);
-    if (found) {
-      setRoom(found);
-      setActiveType(found.activeActivityType);
-      setWordEntries(getDemoWords(roomId));
-      setStickyNotes(getDemoStickyNotes(roomId));
-      setQaQuestions(getDemoQaQuestions(roomId));
-    }
+    let active = true;
+    loadRoomHydration(roomId)
+      .then((bundle) => {
+        if (!active || !bundle) return;
+        setRoom(bundle.room);
+        setActiveType(bundle.room.activeActivityType);
+        activityIdsRef.current = bundle.activityIds;
+        setWordEntries(bundle.wordEntries);
+        setStickyNotes(bundle.stickyNotes);
+        setQaQuestions(bundle.qaQuestions);
+      })
+      .finally(() => {
+        if (active) setLoadingRoom(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [roomId]);
 
   // Connect Realtime Transport (Teacher Role)
@@ -219,6 +230,23 @@ export default function ProjectorRoomPage({
       onConnectionChange: setConnectionState,
       onPresenceChange: (members) => {
         setOnlineStudents(members.filter((m) => m.role === "student"));
+      },
+      hostDbCallbacks: {
+        onWordResponseInsert: (row) => {
+          const word = String((row.payload as Record<string, unknown>)?.word ?? "").trim();
+          if (!word) return;
+          const entry: WordCloudEntry = {
+            id: String(row.id ?? generateId()),
+            word,
+            participantId: String(row.participant_id ?? "student"),
+            participantName: "Học sinh",
+            createdAt: Date.now(),
+          };
+          setWordEntries((prev) =>
+            prev.some((w) => w.id === entry.id) ? prev : [...prev, entry]
+          );
+          soundManager.playPop();
+        },
       },
     });
 
@@ -237,7 +265,7 @@ export default function ProjectorRoomPage({
             const uniqueNew = batch.filter((item) => !seen.has(item.id));
             if (uniqueNew.length === 0) return prev;
             const next = [...prev, ...uniqueNew];
-            saveDemoWords(room.id, next);
+            void persistWordEntriesSnapshot(room.id, next);
             soundManager.playPop();
             return next;
           });
@@ -250,7 +278,7 @@ export default function ProjectorRoomPage({
       setStickyNotes((prev) => {
         if (prev.some((n) => n.id === note.id)) return prev;
         const next = [note, ...prev];
-        saveDemoStickyNotes(room.id, next);
+        void persistStickySnapshot(room.id, next);
         transport.emit("sticky:board_sync", {
           notes: next,
           prompt: latestStateRef.current.stickyPrompt,
@@ -272,7 +300,7 @@ export default function ProjectorRoomPage({
               : [...n.voterIds, participantId],
           };
         });
-        saveDemoStickyNotes(room.id, next);
+        void persistStickySnapshot(room.id, next);
         transport.emit("sticky:board_sync", {
           notes: next,
           prompt: latestStateRef.current.stickyPrompt,
@@ -289,7 +317,7 @@ export default function ProjectorRoomPage({
           ? "pending"
           : "approved";
         const next: QaQuestionItem[] = [{ ...question, status: enforcedStatus }, ...prev];
-        saveDemoQaQuestions(room.id, next);
+        void persistQaSnapshot(room.id, next);
         transport.emit("qa:board_sync", {
           questions: next,
           moderation: latestStateRef.current.qaModeration,
@@ -311,7 +339,7 @@ export default function ProjectorRoomPage({
               : [...q.upvoterIds, participantId],
           };
         });
-        saveDemoQaQuestions(room.id, next);
+        void persistQaSnapshot(room.id, next);
         transport.emit("qa:board_sync", {
           questions: next,
           moderation: latestStateRef.current.qaModeration,
@@ -445,11 +473,28 @@ export default function ProjectorRoomPage({
     (nextType: ActivityType) => {
       if (!room) return;
       setActiveType(nextType);
-      updateDemoRoomActivity(room.id, nextType);
+      void switchRoomActivity(room.id, nextType, activityIdsRef.current[nextType]).then((actId) => {
+        if (actId) activityIdsRef.current[nextType] = actId;
+      });
       transportRef.current?.emit("room:activity_changed", {
         activityType: nextType,
         serverTime: Date.now(),
       });
+    },
+    [room]
+  );
+
+  const handleKickStudent = useCallback(
+    (student: PresenceMember) => {
+      if (!room) return;
+      void kickParticipant(room.id, student.participantId);
+      transportRef.current?.emit("participant:kicked", {
+        participantId: student.participantId,
+        reason: "Giáo viên đã mời bạn khỏi phòng học.",
+      });
+      setOnlineStudents((prev) =>
+        prev.filter((s) => s.participantId !== student.participantId)
+      );
     },
     [room]
   );
@@ -478,6 +523,14 @@ export default function ProjectorRoomPage({
       setIsFullscreen(false);
     }
   };
+
+  if (loadingRoom) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-slate-950 text-slate-400">
+        Đang tải phòng học...
+      </div>
+    );
+  }
 
   if (!room) {
     return (
@@ -573,13 +626,15 @@ export default function ProjectorRoomPage({
             <span className="hidden lg:inline">Độ ồn</span>
           </button>
 
-          <div
-            className="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-800/80 px-3 py-2 text-xs font-bold text-white"
-            title="Học sinh đang trực tuyến"
+          <button
+            type="button"
+            onClick={() => setParticipantsOpen(true)}
+            className="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-800/80 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-700"
+            title="Xem danh sách học sinh trực tuyến & quản lý (Kick)"
           >
             <Users className="h-4 w-4 text-emerald-400" />
             <span>{onlineStudents.length}</span>
-          </div>
+          </button>
 
           <a
             href={joinUrl}
@@ -621,7 +676,7 @@ export default function ProjectorRoomPage({
           wordEntries={wordEntries}
           onWordEntriesChange={(entries) => {
             setWordEntries(entries);
-            saveDemoWords(room.id, entries);
+            void persistWordEntriesSnapshot(room.id, entries);
           }}
           wordPrompt={wordPrompt}
           onWordPromptChange={(prompt) => {
@@ -650,7 +705,7 @@ export default function ProjectorRoomPage({
           stickyNotes={stickyNotes}
           onStickyNotesChange={(notes) => {
             setStickyNotes(notes);
-            saveDemoStickyNotes(room.id, notes);
+            void persistStickySnapshot(room.id, notes);
             transportRef.current?.emit("sticky:board_sync", {
               notes,
               prompt: stickyPrompt,
@@ -667,7 +722,7 @@ export default function ProjectorRoomPage({
           qaQuestions={qaQuestions}
           onQaQuestionsChange={(questions) => {
             setQaQuestions(questions);
-            saveDemoQaQuestions(room.id, questions);
+            void persistQaSnapshot(room.id, questions);
             transportRef.current?.emit("qa:board_sync", {
               questions,
               moderation: qaModeration,
@@ -755,6 +810,13 @@ export default function ProjectorRoomPage({
         pinCode={room.pinCode}
         roomTitle={room.title}
         joinUrl={joinUrl}
+      />
+
+      <ParticipantsDrawer
+        open={participantsOpen}
+        onClose={() => setParticipantsOpen(false)}
+        students={onlineStudents}
+        onKickStudent={handleKickStudent}
       />
     </div>
   );

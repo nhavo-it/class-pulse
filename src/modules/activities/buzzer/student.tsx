@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BellRing, Lock, Trophy } from "lucide-react";
+import { pressBuzzerRpc } from "@/lib/data/room-repository";
 import { generateId } from "@/lib/utils";
 import type { StudentActivityProps } from "../types";
 
@@ -32,6 +33,7 @@ export default function BuzzerStudent({
     if (typeof navigator !== "undefined" && "vibrate" in navigator) {
       navigator.vibrate([40, 30, 80]);
     }
+    void pressBuzzerRpc(buzzerState.roundId);
     transport?.emit("buzzer:press", {
       roundId: buzzerState.roundId,
       participantId: participant.id,

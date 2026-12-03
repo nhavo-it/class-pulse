@@ -35,10 +35,13 @@ npm run dev
 
 ## Kết nối Supabase Cloud & Deploy Vercel
 
-1. Tạo project mới trên Supabase, bật **Anonymous Sign-Ins** trong `Authentication -> Providers`.
-2. Chạy 2 file SQL migration trong SQL Editor:
+1. Tạo project mới trên Supabase:
+   - Bật **Google Provider** trong `Authentication -> Providers -> Google` (chỉ dùng Google OAuth cho Giáo viên, thêm Redirect URL `https://<domain>/auth/callback` và `http://localhost:3000/auth/callback`).
+   - Bật **Anonymous Sign-Ins** trong `Authentication -> Providers` (cho Học sinh vào phòng bằng PIN không cần đăng nhập).
+2. Chạy lần lượt 3 file SQL migration trong SQL Editor:
    - `supabase/migrations/0001_initial_schema.sql`
    - `supabase/migrations/0002_rls_and_rpcs.sql`
+   - `supabase/migrations/0003_student_engagement_rpcs.sql`
 3. Cập nhật `.env.local`:
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://<your-project>.supabase.co

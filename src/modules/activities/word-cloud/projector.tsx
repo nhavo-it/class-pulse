@@ -229,22 +229,23 @@ export default function WordCloudProjector({
                 <motion.button
                   key={item.key}
                   layout
-                  initial={{ opacity: 0, scale: 0.4 }}
+                  initial={{ opacity: 0.65, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1, rotate: item.rotation }}
-                  exit={{ opacity: 0, scale: 0.3 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                  exit={{ opacity: 0, scale: 0.6 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
                   type="button"
                   onClick={() => handleHideWord(item.key)}
                   style={{
                     fontSize: `${item.fontSizeRem}rem`,
                     color: item.color,
+                    textShadow: "0 2px 14px rgba(0, 0, 0, 0.45)",
                   }}
-                  className="group relative cursor-pointer select-none rounded-2xl px-3 py-1 font-black leading-none tracking-tight transition hover:bg-slate-800/80"
+                  className="group relative cursor-pointer select-none rounded-2xl bg-slate-800/45 px-4 py-1.5 font-black leading-none tracking-tight ring-1 ring-white/10 transition hover:bg-slate-800/90"
                   title={`"${item.label}" (${item.count} lượt) — Bấm để ẩn từ này`}
                 >
-                  <span>{item.label}</span>
+                  <span style={{ color: item.color }}>{item.label}</span>
                   {item.count > 1 && (
-                    <span className="ml-1.5 align-super text-xs font-bold text-slate-400">
+                    <span className="ml-1.5 align-super text-xs font-bold text-slate-300">
                       ×{item.count}
                     </span>
                   )}

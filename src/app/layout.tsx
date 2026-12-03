@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ClassPulse — Nền tảng tương tác lớp học thời gian thực",
+  title: "ClassPulse — Nền tảng tương tác lớp học",
   description:
-    "Word Cloud, Vòng quay may mắn 2D, Trắc nghiệm đua điểm Live Quiz và công cụ quản lý lớp học tức thời không cần đăng nhập cho học sinh.",
+    "Đám mây từ, Vòng quay may mắn, Trắc nghiệm đua điểm, Hỏi đáp ẩn danh và các công cụ quản lý lớp học tức thì không cần đăng nhập cho học sinh.",
 };
 
 export const viewport: Viewport = {
