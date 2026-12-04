@@ -75,6 +75,26 @@ export async function createTeacherRoom(title: string): Promise<RoomInfo> {
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Vui lòng đăng nhập Google trước khi tạo phòng.");
 
+  // Tự động tạo profile nếu tài khoản Google đã đăng nhập trước khi chạy SQL migration
+  const { error: profileError } = await supabase.from("profiles").upsert(
+    {
+      id: user.id,
+      full_name:
+        (user.user_metadata?.full_name as string) ||
+        (user.user_metadata?.name as string) ||
+        user.email?.split("@")[0] ||
+        "Giáo viên",
+      avatar_url: (user.user_metadata?.avatar_url as string) || null,
+    },
+    { onConflict: "id" }
+  );
+
+  if (profileError) {
+    throw new Error(`Lỗi khởi tạo hồ sơ giáo viên (${profileError.code ?? "DB"}): ${profileError.message}`);
+  }
+
+  let lastErrorMessage = "";
+
   // Thử sinh mã PIN 6 số duy nhất trong các phòng đang mở
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const pinCode = generatePinCode();
@@ -123,9 +143,21 @@ export async function createTeacherRoom(title: string): Promise<RoomInfo> {
         createdAt: roomRow.created_at as string,
       };
     }
+
+    if (error) {
+      lastErrorMessage = `${error.code ?? "DB"}: ${error.message}`;
+      // Chỉ thử lại nếu trùng mã PIN (23505), các lỗi khác báo thẳng ngay
+      if (error.code !== "23505") {
+        throw new Error(`Không thể tạo phòng (${lastErrorMessage})`);
+      }
+    }
   }
 
-  throw new Error("Không thể tạo phòng học mới trên Supabase. Vui lòng thử lại.");
+  throw new Error(
+    lastErrorMessage
+      ? `Không thể tạo phòng học mới trên Supabase (${lastErrorMessage}).`
+      : "Không thể tạo phòng học mới trên Supabase. Vui lòng thử lại."
+  );
 }
 
 export async function loadRoomHydration(roomId: string): Promise<RoomHydrationBundle | null> {

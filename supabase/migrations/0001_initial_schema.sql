@@ -245,6 +245,16 @@ CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_teacher_user();
 
+-- Backfill profile cho các tài khoản Google đã đăng nhập trước khi chạy migration
+INSERT INTO public.profiles (id, full_name, avatar_url)
+SELECT
+  id,
+  COALESCE(raw_user_meta_data ->> 'full_name', split_part(COALESCE(email, 'Giáo viên'), '@', 1)),
+  raw_user_meta_data ->> 'avatar_url'
+FROM auth.users
+WHERE COALESCE(is_anonymous, false) = false
+ON CONFLICT (id) DO NOTHING;
+
 -- Bật Supabase Realtime cho các bảng cần Postgres Changes (chỉ Projector subscribe)
 ALTER PUBLICATION supabase_realtime ADD TABLE
   public.activity_responses,
