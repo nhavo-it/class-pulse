@@ -76,8 +76,8 @@ export default function LiveQaStudent({
 
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-4">
-        <span className="inline-block rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-bold text-violet-300">
+      <div className="rounded-sm border border-slate-800 bg-slate-900/90 p-4">
+        <span className="inline-block rounded-sm bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-bold text-violet-300">
           Hỏi đáp trực tiếp (Live Q&A)
         </span>
         <form onSubmit={handleSubmit} className="mt-3 space-y-3">
@@ -87,7 +87,7 @@ export default function LiveQaStudent({
             rows={2}
             maxLength={350}
             placeholder="Đặt câu hỏi cho giáo viên..."
-            className="w-full resize-none rounded-2xl border border-slate-700 bg-slate-950 p-3.5 text-sm font-medium text-white placeholder-slate-500 outline-none focus:border-violet-400"
+            className="w-full resize-none rounded-sm border border-slate-700 bg-slate-950 p-3.5 text-sm font-medium text-white placeholder-slate-500 outline-none focus:border-violet-400"
           />
 
           <div className="flex items-center justify-between gap-2">
@@ -105,7 +105,7 @@ export default function LiveQaStudent({
             <button
               type="submit"
               disabled={!content.trim()}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-sm font-extrabold text-white transition active:scale-95 disabled:opacity-40"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm bg-violet-600 px-4 py-2 text-sm font-extrabold text-white transition active:scale-95 disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
               Gửi câu hỏi
@@ -113,14 +113,14 @@ export default function LiveQaStudent({
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 rounded-xl bg-rose-500/15 p-2.5 text-xs text-rose-300">
+            <div className="flex items-center gap-2 rounded-sm bg-rose-500/15 p-2.5 text-xs text-rose-300">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {sentNotice && (
-            <div className="flex items-center gap-2 rounded-xl bg-emerald-500/15 p-2.5 text-xs font-semibold text-emerald-300">
+            <div className="flex items-center gap-2 rounded-sm bg-emerald-500/15 p-2.5 text-xs font-semibold text-emerald-300">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>{sentNotice}</span>
             </div>
@@ -138,7 +138,7 @@ export default function LiveQaStudent({
           return (
             <div
               key={q.id}
-              className={`flex items-start justify-between gap-3 rounded-2xl border p-3.5 ${
+              className={`flex items-start justify-between gap-3 rounded-sm border p-3.5 ${
                 q.status === "answered"
                   ? "border-emerald-500/20 bg-emerald-950/20 opacity-75"
                   : "border-slate-800 bg-slate-900/80"
@@ -157,7 +157,7 @@ export default function LiveQaStudent({
                 type="button"
                 onClick={() => handleToggleUpvote(q.id)}
                 disabled={q.status === "answered"}
-                className={`inline-flex min-h-[42px] shrink-0 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-xs font-black transition active:scale-95 ${
+                className={`inline-flex min-h-[42px] shrink-0 flex-col items-center justify-center rounded-sm px-3 py-1.5 text-xs font-black transition active:scale-95 ${
                   voted
                     ? "bg-violet-600 text-white"
                     : "bg-slate-800 text-slate-300"

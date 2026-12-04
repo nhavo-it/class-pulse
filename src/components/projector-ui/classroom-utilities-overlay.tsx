@@ -303,7 +303,7 @@ export function ClassroomUtilitiesOverlay({
     <div className="pointer-events-none fixed bottom-20 right-5 z-40 flex flex-col items-end gap-3">
       {/* Floating Countdown Timer */}
       {showTimer && (
-        <div className="pointer-events-auto w-80 rounded-3xl border border-indigo-500/40 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-md">
+        <div className="pointer-events-auto w-80 rounded-sm border border-indigo-500/40 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-indigo-300">
               <Timer className="h-4 w-4" />
@@ -312,7 +312,7 @@ export function ClassroomUtilitiesOverlay({
             <button
               type="button"
               onClick={handleCloseTimerPanel}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+              className="rounded-sm p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -339,7 +339,7 @@ export function ClassroomUtilitiesOverlay({
                 key={sec}
                 type="button"
                 onClick={() => handleSetPreset(sec)}
-                className="rounded-lg bg-slate-800 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-700 hover:text-white"
+                className="rounded-sm bg-slate-800 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-700 hover:text-white"
               >
                 {sec / 60}p
               </button>
@@ -350,7 +350,7 @@ export function ClassroomUtilitiesOverlay({
             <button
               type="button"
               onClick={handleToggleRun}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-extrabold text-white ${
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm py-2.5 text-sm font-extrabold text-white ${
                 running ? "bg-amber-600 hover:bg-amber-500" : "bg-indigo-600 hover:bg-indigo-500"
               }`}
             >
@@ -360,7 +360,7 @@ export function ClassroomUtilitiesOverlay({
             <button
               type="button"
               onClick={() => handleSetPreset(durationSec)}
-              className="rounded-xl bg-slate-800 p-2.5 text-slate-300 hover:bg-slate-700 hover:text-white"
+              className="rounded-sm bg-slate-800 p-2.5 text-slate-300 hover:bg-slate-700 hover:text-white"
               title="Đặt lại"
             >
               <RotateCcw className="h-4 w-4" />
@@ -403,7 +403,7 @@ export function ClassroomUtilitiesOverlay({
       {/* Floating Web Audio Noise Meter */}
       {showNoiseMeter && (
         <div
-          className={`pointer-events-auto w-80 rounded-3xl border p-5 shadow-2xl backdrop-blur-md transition ${
+          className={`pointer-events-auto w-80 rounded-sm border p-5 shadow-2xl backdrop-blur-md transition ${
             isTooLoud
               ? "border-rose-500 bg-rose-950/95 ring-4 ring-rose-500/40"
               : "border-emerald-500/40 bg-slate-900/95"
@@ -420,13 +420,13 @@ export function ClassroomUtilitiesOverlay({
                 stopMic();
                 onCloseNoiseMeter();
               }}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+              className="rounded-sm p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="mt-3 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-2">
+          <div className="mt-3 overflow-hidden rounded-sm border border-slate-800 bg-slate-950 p-2">
             <canvas ref={canvasRef} width={270} height={84} className="w-full" />
           </div>
 
@@ -438,7 +438,7 @@ export function ClassroomUtilitiesOverlay({
           </div>
 
           {micError && (
-            <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-rose-500/15 p-2.5 text-[11px] text-rose-300">
+            <div className="mt-2.5 flex items-start gap-2 rounded-sm bg-rose-500/15 p-2.5 text-[11px] text-rose-300">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>{micError}</span>
             </div>
@@ -474,7 +474,7 @@ export function ClassroomUtilitiesOverlay({
           <button
             type="button"
             onClick={micActive ? stopMic : startMic}
-            className={`mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-extrabold text-white ${
+            className={`mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-sm py-2.5 text-xs font-extrabold text-white ${
               micActive ? "bg-rose-600 hover:bg-rose-500" : "bg-emerald-600 hover:bg-emerald-500"
             }`}
           >

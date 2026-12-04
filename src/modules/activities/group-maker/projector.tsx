@@ -116,7 +116,7 @@ export default function GroupMakerProjector({
   return (
     <div className="mx-auto grid h-full max-w-7xl gap-6 lg:grid-cols-[1fr_330px]">
       {/* Left: Groups Result Grid */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900/75 p-6">
+      <div className="flex flex-col gap-4 rounded-sm border border-slate-800 bg-slate-900/75 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-teal-400">
@@ -131,12 +131,12 @@ export default function GroupMakerProjector({
 
           {publishedGroups && (
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold text-emerald-300 ring-1 ring-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold text-emerald-300 ring-1 ring-emerald-500/30">
                 <Sparkles className="h-4 w-4" />
                 Độ mới cặp thành viên: {publishedGroups.freshnessPct}%
               </span>
               {broadcasted && (
-                <span className="inline-flex items-center gap-1 rounded-xl bg-sky-500/20 px-3 py-2 text-xs font-bold text-sky-300">
+                <span className="inline-flex items-center gap-1 rounded-sm bg-sky-500/20 px-3 py-2 text-xs font-bold text-sky-300">
                   <Send className="h-3.5 w-3.5" />
                   Đã gửi tới điện thoại HS
                 </span>
@@ -146,7 +146,7 @@ export default function GroupMakerProjector({
         </div>
 
         {!publishedGroups ? (
-          <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 p-10 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center rounded-sm border border-dashed border-slate-800 p-10 text-center">
             <Shuffle className="h-12 w-12 text-slate-600" />
             <p className="mt-4 text-lg font-bold text-slate-300">
               Thuật toán tối ưu cặp giúp học sinh làm quen bạn mới mỗi tiết học
@@ -163,13 +163,13 @@ export default function GroupMakerProjector({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.04 }}
-                className={`flex flex-col rounded-2xl border p-4 ${
+                className={`flex flex-col rounded-sm border p-4 ${
                   GROUP_COLORS[idx % GROUP_COLORS.length]
                 }`}
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                   <h3 className="text-lg font-black text-white">{grp.groupName}</h3>
-                  <span className="rounded-lg bg-slate-950/60 px-2.5 py-0.5 text-xs font-bold text-slate-300">
+                  <span className="rounded-sm bg-slate-950/60 px-2.5 py-0.5 text-xs font-bold text-slate-300">
                     {grp.members.length} bạn
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export default function GroupMakerProjector({
                   {grp.members.map((member) => (
                     <li
                       key={member}
-                      className="rounded-xl bg-slate-950/50 px-3 py-2 text-sm font-bold text-slate-100"
+                      className="rounded-sm bg-slate-950/50 px-3 py-2 text-sm font-bold text-slate-100"
                     >
                       {member}
                     </li>
@@ -190,12 +190,12 @@ export default function GroupMakerProjector({
       </div>
 
       {/* Right: Controls & History */}
-      <aside className="flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900/85 p-5">
-        <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-950 p-1 ring-1 ring-slate-800">
+      <aside className="flex flex-col gap-4 rounded-sm border border-slate-800 bg-slate-900/85 p-5">
+        <div className="grid grid-cols-2 gap-1.5 rounded-sm bg-slate-950 p-1 ring-1 ring-slate-800">
           <button
             type="button"
             onClick={() => setMode("by_group_count")}
-            className={`rounded-lg py-2 text-xs font-bold ${
+            className={`rounded-sm py-2 text-xs font-bold ${
               mode === "by_group_count" ? "bg-teal-600 text-white" : "text-slate-400"
             }`}
           >
@@ -204,7 +204,7 @@ export default function GroupMakerProjector({
           <button
             type="button"
             onClick={() => setMode("by_group_size")}
-            className={`rounded-lg py-2 text-xs font-bold ${
+            className={`rounded-sm py-2 text-xs font-bold ${
               mode === "by_group_size" ? "bg-teal-600 text-white" : "text-slate-400"
             }`}
           >
@@ -212,7 +212,7 @@ export default function GroupMakerProjector({
           </button>
         </div>
 
-        <div className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-950 px-4 py-3">
+        <div className="flex items-center justify-between rounded-sm border border-slate-800 bg-slate-950 px-4 py-3">
           <span className="text-xs font-bold text-slate-300">
             {mode === "by_group_count" ? "Tổng số nhóm:" : "Số người mỗi nhóm:"}
           </span>
@@ -222,7 +222,7 @@ export default function GroupMakerProjector({
             max={20}
             value={value}
             onChange={(e) => setValue(Math.max(2, Math.min(20, Number(e.target.value) || 2)))}
-            className="w-16 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-center font-mono text-base font-black text-teal-400 outline-none"
+            className="w-16 rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-center font-mono text-base font-black text-teal-400 outline-none"
           />
         </div>
 
@@ -230,14 +230,14 @@ export default function GroupMakerProjector({
           type="button"
           onClick={handleGenerate}
           disabled={parsedMembers.length < 2}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-600 py-3.5 text-base font-black text-white shadow-lg shadow-teal-600/25 transition hover:brightness-110 active:scale-95 disabled:opacity-40"
+          className="inline-flex items-center justify-center gap-2 rounded-sm bg-gradient-to-r from-teal-500 to-emerald-600 py-3.5 text-base font-black text-white shadow-lg shadow-teal-600/25 transition hover:brightness-110 active:scale-95 disabled:opacity-40"
         >
           <Shuffle className="h-5 w-5" />
           Chia nhóm & Phát xuống lớp
         </button>
 
         <div className="grid grid-cols-2 gap-2">
-          <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700">
+          <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700">
             <FileSpreadsheet className="h-4 w-4 text-emerald-400" />
             Nhập Excel
             <input type="file" accept=".xlsx,.xls,.csv" onChange={handleExcelImport} className="hidden" />
@@ -246,7 +246,7 @@ export default function GroupMakerProjector({
             type="button"
             onClick={handleUseOnline}
             disabled={onlineStudents.length === 0}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700 disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700 disabled:opacity-40"
           >
             <Users className="h-4 w-4 text-sky-400" />
             HS Online ({onlineStudents.length})
@@ -257,10 +257,10 @@ export default function GroupMakerProjector({
           value={rawNames}
           onChange={(e) => setRawNames(e.target.value)}
           rows={7}
-          className="flex-1 resize-none rounded-2xl border border-slate-700 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200 outline-none focus:border-teal-400"
+          className="flex-1 resize-none rounded-sm border border-slate-700 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200 outline-none focus:border-teal-400"
         />
 
-        <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2.5 text-xs">
+        <div className="flex items-center justify-between rounded-sm border border-slate-800 bg-slate-950/80 px-3 py-2.5 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-slate-400">
             <History className="h-3.5 w-3.5 text-teal-400" />
             Đã lưu {history.length} lần chia gần nhất

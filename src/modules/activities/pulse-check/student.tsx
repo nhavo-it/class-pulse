@@ -73,7 +73,7 @@ export default function PulseCheckStudent({
   return (
     <div className="flex flex-1 flex-col justify-center gap-4">
       <div className="text-center">
-        <span className="inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
+        <span className="inline-block rounded-sm bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
           Đèn tín hiệu hiểu bài
         </span>
         <h2 className="mt-2.5 text-xl font-extrabold text-white">{pulseState.prompt}</h2>
@@ -90,7 +90,7 @@ export default function PulseCheckStudent({
               key={opt.level}
               type="button"
               onClick={() => handleVote(opt.level)}
-              className={`flex min-h-[88px] w-full items-center justify-between rounded-3xl border px-5 py-4 text-left transition active:scale-[0.98] ${
+              className={`flex min-h-[88px] w-full items-center justify-between rounded-sm border px-5 py-4 text-left transition active:scale-[0.98] ${
                 isSelected ? opt.activeCls : opt.idleCls
               }`}
             >

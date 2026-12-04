@@ -75,8 +75,8 @@ export default function StickyNotesStudent({
 
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-4">
-        <span className="inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+      <div className="rounded-sm border border-slate-800 bg-slate-900/90 p-4">
+        <span className="inline-block rounded-sm bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
           Tường ý tưởng
         </span>
         <h2 className="mt-2 text-lg font-extrabold text-white">{stickyPrompt}</h2>
@@ -88,7 +88,7 @@ export default function StickyNotesStudent({
             rows={2}
             maxLength={200}
             placeholder="Viết ý kiến ngắn gọn để dán lên bảng..."
-            className="w-full resize-none rounded-2xl border border-slate-700 bg-slate-950 p-3.5 text-sm font-medium text-white placeholder-slate-500 outline-none focus:border-amber-400"
+            className="w-full resize-none rounded-sm border border-slate-700 bg-slate-950 p-3.5 text-sm font-medium text-white placeholder-slate-500 outline-none focus:border-amber-400"
           />
 
           <div className="flex items-center justify-between gap-2">
@@ -110,7 +110,7 @@ export default function StickyNotesStudent({
             <button
               type="submit"
               disabled={!content.trim()}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-sm font-extrabold text-slate-950 transition active:scale-95 disabled:opacity-40"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm bg-amber-500 px-4 py-2 text-sm font-extrabold text-slate-950 transition active:scale-95 disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
               Dán thẻ
@@ -118,7 +118,7 @@ export default function StickyNotesStudent({
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 rounded-xl bg-rose-500/15 p-2.5 text-xs text-rose-300">
+            <div className="flex items-center gap-2 rounded-sm bg-rose-500/15 p-2.5 text-xs text-rose-300">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -137,7 +137,7 @@ export default function StickyNotesStudent({
             <div
               key={note.id}
               style={{ borderLeftColor: note.color }}
-              className="flex items-start justify-between gap-3 rounded-2xl border border-slate-800 border-l-4 bg-slate-900/80 p-3.5"
+              className="flex items-start justify-between gap-3 rounded-sm border border-slate-800 border-l-4 bg-slate-900/80 p-3.5"
             >
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-white">{note.content}</p>
@@ -146,7 +146,7 @@ export default function StickyNotesStudent({
               <button
                 type="button"
                 onClick={() => handleToggleHeart(note.id)}
-                className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-sm px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                   liked
                     ? "bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40"
                     : "bg-slate-800 text-slate-300"

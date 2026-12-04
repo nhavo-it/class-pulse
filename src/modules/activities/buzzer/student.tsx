@@ -45,7 +45,7 @@ export default function BuzzerStudent({
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
       <div>
-        <span className="inline-block rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-300">
+        <span className="inline-block rounded-sm bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-300">
           Chuông giành quyền (Buzzer)
         </span>
         <h2 className="mt-2 text-xl font-extrabold text-white">
@@ -98,7 +98,7 @@ export default function BuzzerStudent({
       </button>
 
       {buzzerState.presses[0] && (
-        <div className="w-full rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm">
+        <div className="w-full rounded-sm border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm">
           <span className="text-slate-400">Nhanh nhất hiện tại: </span>
           <strong className="text-amber-400">{buzzerState.presses[0].participantName}</strong>
           <span className="ml-2 font-mono text-xs text-emerald-400">

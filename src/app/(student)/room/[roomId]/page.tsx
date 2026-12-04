@@ -252,7 +252,7 @@ export default function StudentRoomPage({
         <p className="mt-2 text-sm text-slate-400">{kickedReason}</p>
         <Link
           href="/join"
-          className="mt-6 rounded-2xl bg-slate-800 px-6 py-3 text-sm font-bold text-white"
+          className="mt-6 rounded-sm bg-slate-800 px-6 py-3 text-sm font-bold text-white"
         >
           Vào phòng khác
         </Link>
@@ -270,7 +270,7 @@ export default function StudentRoomPage({
         </p>
         <Link
           href="/join"
-          className="mt-6 rounded-2xl bg-sky-600 px-6 py-3.5 text-sm font-bold text-white"
+          className="mt-6 rounded-sm bg-sky-600 px-6 py-3.5 text-sm font-bold text-white"
         >
           Nhập mã PIN ngay
         </Link>
@@ -293,7 +293,7 @@ export default function StudentRoomPage({
         </div>
 
         <div
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+          className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-[11px] font-bold ${
             connectionState === "connected"
               ? "bg-emerald-500/15 text-emerald-400"
               : "bg-amber-500/15 text-amber-300"

@@ -37,7 +37,7 @@ export function ParticipantsDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-sm p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
             aria-label="Đóng danh sách"
           >
             <X className="h-5 w-5" />
@@ -53,7 +53,7 @@ export function ParticipantsDrawer({
             students.map((student) => (
               <div
                 key={student.participantId}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-sm border border-slate-800 bg-slate-950/70 px-3.5 py-2.5"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
@@ -64,7 +64,7 @@ export function ParticipantsDrawer({
                 <button
                   type="button"
                   onClick={() => onKickStudent(student)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-bold text-rose-300 transition hover:bg-rose-500/25"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-sm border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-bold text-rose-300 transition hover:bg-rose-500/25"
                   title="Mời học sinh này ra khỏi phòng"
                 >
                   <UserX className="h-3.5 w-3.5" />

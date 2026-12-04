@@ -51,8 +51,8 @@ export default function SliderRankingStudent({
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-4">
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-5">
-        <span className="inline-block rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-300">
+      <div className="rounded-sm border border-slate-800 bg-slate-900/90 p-5">
+        <span className="inline-block rounded-sm bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-300">
           {scaleConfig.mode === "slider" ? "Thang đo đánh giá" : "Xếp hạng ưu tiên"}
         </span>
         <h2 className="mt-2.5 text-lg font-extrabold text-white">{scaleConfig.prompt}</h2>
@@ -65,7 +65,7 @@ export default function SliderRankingStudent({
                 <div key={item.id} className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-bold text-slate-200">{item.label}</span>
-                    <span className="rounded-lg bg-cyan-500/20 px-2.5 py-0.5 font-mono text-base font-black text-cyan-300">
+                    <span className="rounded-sm bg-cyan-500/20 px-2.5 py-0.5 font-mono text-base font-black text-cyan-300">
                       {val}
                     </span>
                   </div>
@@ -98,10 +98,10 @@ export default function SliderRankingStudent({
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-slate-950 p-3"
+                  className="flex items-center justify-between gap-2 rounded-sm border border-slate-800 bg-slate-950 p-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-xs font-black text-white">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-indigo-600 text-xs font-black text-white">
                       #{idx + 1}
                     </span>
                     <span className="truncate text-sm font-bold text-white">{item.label}</span>
@@ -111,7 +111,7 @@ export default function SliderRankingStudent({
                       type="button"
                       onClick={() => moveItem(idx, -1)}
                       disabled={idx === 0}
-                      className="rounded-lg bg-slate-800 p-2 text-slate-200 active:bg-slate-700 disabled:opacity-30"
+                      className="rounded-sm bg-slate-800 p-2 text-slate-200 active:bg-slate-700 disabled:opacity-30"
                       aria-label="Lên trên"
                     >
                       <ArrowUp className="h-4 w-4" />
@@ -120,7 +120,7 @@ export default function SliderRankingStudent({
                       type="button"
                       onClick={() => moveItem(idx, 1)}
                       disabled={idx === order.length - 1}
-                      className="rounded-lg bg-slate-800 p-2 text-slate-200 active:bg-slate-700 disabled:opacity-30"
+                      className="rounded-sm bg-slate-800 p-2 text-slate-200 active:bg-slate-700 disabled:opacity-30"
                       aria-label="Xuống dưới"
                     >
                       <ArrowDown className="h-4 w-4" />
@@ -136,7 +136,7 @@ export default function SliderRankingStudent({
       <button
         type="button"
         onClick={handleSubmit}
-        className={`flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-base font-extrabold text-white shadow-lg transition active:scale-[0.98] ${
+        className={`flex min-h-[56px] w-full items-center justify-center gap-2 rounded-sm px-5 py-4 text-base font-extrabold text-white shadow-lg transition active:scale-[0.98] ${
           submitted
             ? "bg-emerald-600"
             : "bg-gradient-to-r from-cyan-500 to-indigo-600"

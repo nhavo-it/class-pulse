@@ -128,7 +128,7 @@ function StudentJoinForm() {
       <div className="mx-auto flex w-full max-w-md items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-medium text-slate-400 active:bg-slate-800"
+          className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-2 text-sm font-medium text-slate-400 active:bg-slate-800"
         >
           <ArrowLeft className="h-4 w-4" />
           Trang chủ
@@ -140,7 +140,7 @@ function StudentJoinForm() {
       </div>
 
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl">
+        <div className="rounded-sm border border-slate-800 bg-slate-900/90 p-6 shadow-2xl">
           <h1 className="text-center text-2xl font-extrabold text-white">Vào phòng học</h1>
           <p className="mt-1.5 text-center text-sm text-slate-400">
             Không cần đăng nhập — chỉ cần mã PIN và tên của bạn
@@ -161,7 +161,7 @@ function StudentJoinForm() {
                 onChange={(e) => setPinCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="000000"
                 autoComplete="off"
-                className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-4 text-center font-mono text-3xl font-extrabold tracking-[0.35em] text-sky-400 placeholder-slate-700 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-500/20"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950 px-4 py-4 text-center font-mono text-3xl font-extrabold tracking-[0.35em] text-sky-400 placeholder-slate-700 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-500/20"
               />
             </div>
 
@@ -177,12 +177,12 @@ function StudentJoinForm() {
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder="VD: Minh Anh"
                 autoComplete="name"
-                className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-4 text-lg font-semibold text-white placeholder-slate-600 outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/20"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950 px-4 py-4 text-lg font-semibold text-white placeholder-slate-600 outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/20"
               />
             </div>
 
             {error && (
-              <div className="flex items-start gap-2.5 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-300">
+              <div className="flex items-start gap-2.5 rounded-sm border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-300">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -191,7 +191,7 @@ function StudentJoinForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-4 text-lg font-extrabold text-white shadow-lg shadow-indigo-600/30 transition active:scale-[0.98] disabled:opacity-60"
+              className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-sm bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-4 text-lg font-extrabold text-white shadow-lg shadow-indigo-600/30 transition active:scale-[0.98] disabled:opacity-60"
             >
               {submitting ? "Đang vào lớp..." : "Tham gia ngay"}
               <ArrowRight className="h-5 w-5" />

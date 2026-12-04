@@ -44,7 +44,7 @@ export default function LuckyWheelStudent({
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center">
-      <div className="w-full rounded-3xl border border-slate-800 bg-slate-900/90 p-8">
+      <div className="w-full rounded-sm border border-slate-800 bg-slate-900/90 p-8">
         {status === "spinning" ? (
           <>
             <div className="mx-auto flex h-20 w-20 animate-spin items-center justify-center rounded-full bg-amber-500/20 text-amber-400">
@@ -58,7 +58,7 @@ export default function LuckyWheelStudent({
         ) : status === "result" && winnerName ? (
           <>
             <div
-              className={`mx-auto flex h-20 w-20 items-center justify-center rounded-3xl ${
+              className={`mx-auto flex h-20 w-20 items-center justify-center rounded-sm ${
                 isMe ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"
               }`}
             >
@@ -76,7 +76,7 @@ export default function LuckyWheelStudent({
           </>
         ) : (
           <>
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-amber-500/15 text-amber-400">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-sm bg-amber-500/15 text-amber-400">
               <Sparkles className="h-10 w-10" />
             </div>
             <h2 className="mt-6 text-2xl font-extrabold text-white">Vòng quay may mắn</h2>

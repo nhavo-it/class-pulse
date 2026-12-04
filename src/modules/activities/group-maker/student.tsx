@@ -10,8 +10,8 @@ export default function GroupMakerStudent({
   if (!publishedGroups || publishedGroups.groups.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <div className="w-full rounded-3xl border border-slate-800 bg-slate-900/90 p-8">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-500/20 text-teal-400">
+        <div className="w-full rounded-sm border border-slate-800 bg-slate-900/90 p-8">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-sm bg-teal-500/20 text-teal-400">
             <Users className="h-8 w-8" />
           </div>
           <h2 className="mt-5 text-2xl font-extrabold text-white">Chia nhóm thảo luận</h2>
@@ -31,7 +31,7 @@ export default function GroupMakerStudent({
   return (
     <div className="flex flex-1 flex-col gap-4 overflow-y-auto pb-4">
       {myGroup ? (
-        <div className="rounded-3xl border border-teal-400/50 bg-teal-950/40 p-6 text-center shadow-lg">
+        <div className="rounded-sm border border-teal-400/50 bg-teal-950/40 p-6 text-center shadow-lg">
           <span className="text-xs font-bold uppercase tracking-widest text-teal-300">
             Nhóm của bạn là
           </span>
@@ -43,7 +43,7 @@ export default function GroupMakerStudent({
             {myGroup.members.map((member) => (
               <span
                 key={member}
-                className={`rounded-xl px-3 py-1.5 text-sm font-bold ${
+                className={`rounded-sm px-3 py-1.5 text-sm font-bold ${
                   member.trim().toLowerCase() === normalizedMe
                     ? "bg-teal-500 text-slate-950"
                     : "bg-slate-900 text-slate-100"
@@ -55,7 +55,7 @@ export default function GroupMakerStudent({
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 text-center text-sm text-slate-300">
+        <div className="rounded-sm border border-slate-800 bg-slate-900 p-4 text-center text-sm text-slate-300">
           Danh sách chia nhóm của lớp ({publishedGroups.groups.length} nhóm)
         </div>
       )}
@@ -64,7 +64,7 @@ export default function GroupMakerStudent({
         {publishedGroups.groups.map((g) => (
           <div
             key={g.groupIndex}
-            className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4"
+            className="rounded-sm border border-slate-800 bg-slate-900/75 p-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-white">{g.groupName}</h3>

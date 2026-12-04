@@ -78,7 +78,7 @@ export default function LiveQaProjector({
   return (
     <div className="mx-auto flex h-full max-w-5xl flex-col gap-4">
       {/* Header & Moderation Switch */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-800 bg-slate-900/85 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-slate-800 bg-slate-900/85 px-6 py-4">
         <div>
           <div className="text-xs font-bold uppercase tracking-widest text-violet-400">
             Live Q&A • Hỏi đáp ẩn danh & Upvote
@@ -89,7 +89,7 @@ export default function LiveQaProjector({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs font-bold text-slate-200">
+          <label className="flex cursor-pointer items-center gap-2 rounded-sm border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs font-bold text-slate-200">
             <ShieldAlert className={`h-4 w-4 ${qaModeration ? "text-amber-400" : "text-slate-500"}`} />
             <span>Kiểm duyệt trước khi chiếu</span>
             <input
@@ -103,7 +103,7 @@ export default function LiveQaProjector({
           <button
             type="button"
             onClick={handleSeedDemo}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
           >
             <Sparkles className="h-4 w-4 text-amber-400" />
             Câu mẫu
@@ -116,7 +116,7 @@ export default function LiveQaProjector({
         <button
           type="button"
           onClick={() => setTab("approved")}
-          className={`rounded-xl px-4 py-2 text-sm font-bold transition ${
+          className={`rounded-sm px-4 py-2 text-sm font-bold transition ${
             tab === "approved"
               ? "bg-violet-600 text-white"
               : "bg-slate-900 text-slate-400 hover:text-white"
@@ -127,7 +127,7 @@ export default function LiveQaProjector({
         <button
           type="button"
           onClick={() => setTab("pending")}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+          className={`inline-flex items-center gap-2 rounded-sm px-4 py-2 text-sm font-bold transition ${
             tab === "pending"
               ? "bg-amber-500 text-slate-950"
               : "bg-slate-900 text-slate-400 hover:text-white"
@@ -135,7 +135,7 @@ export default function LiveQaProjector({
         >
           Chờ duyệt
           {pendingCount > 0 && (
-            <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-black text-white">
+            <span className="rounded-sm bg-rose-600 px-2 py-0.5 text-xs font-black text-white">
               {pendingCount}
             </span>
           )}
@@ -143,7 +143,7 @@ export default function LiveQaProjector({
         <button
           type="button"
           onClick={() => setTab("answered")}
-          className={`rounded-xl px-4 py-2 text-sm font-bold transition ${
+          className={`rounded-sm px-4 py-2 text-sm font-bold transition ${
             tab === "answered"
               ? "bg-emerald-600 text-white"
               : "bg-slate-900 text-slate-400 hover:text-white"
@@ -156,7 +156,7 @@ export default function LiveQaProjector({
       {/* Ranked Questions List */}
       <div className="flex-1 space-y-3 overflow-y-auto pr-1">
         {filteredList.length === 0 ? (
-          <div className="flex h-64 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-800 text-center text-slate-500">
+          <div className="flex h-64 flex-col items-center justify-center rounded-sm border border-dashed border-slate-800 text-center text-slate-500">
             <MessageSquare className="h-10 w-10 opacity-50" />
             <p className="mt-3 text-base font-semibold">Chưa có câu hỏi nào ở mục này</p>
           </div>
@@ -166,14 +166,14 @@ export default function LiveQaProjector({
               key={q.id}
               layout
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
-              className={`flex items-start justify-between gap-4 rounded-3xl border p-5 ${
+              className={`flex items-start justify-between gap-4 rounded-sm border p-5 ${
                 q.isPinned
                   ? "border-violet-400/60 bg-violet-950/40 shadow-lg shadow-violet-950/40"
                   : "border-slate-800 bg-slate-900/80"
               }`}
             >
               <div className="flex items-start gap-4">
-                <div className="flex min-w-[64px] flex-col items-center justify-center rounded-2xl bg-slate-950 px-3 py-2.5 ring-1 ring-slate-800">
+                <div className="flex min-w-[64px] flex-col items-center justify-center rounded-sm bg-slate-950 px-3 py-2.5 ring-1 ring-slate-800">
                   <ThumbsUp className="h-5 w-5 text-violet-400" />
                   <span className="mt-1 font-mono text-xl font-black text-white">
                     {q.upvoterIds.length}
@@ -183,7 +183,7 @@ export default function LiveQaProjector({
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-400">
                     <span>{q.isAnonymous ? "Học sinh ẩn danh" : q.authorLabel}</span>
                     {q.isPinned && (
-                      <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-violet-300">
+                      <span className="rounded-sm bg-violet-500/20 px-2 py-0.5 text-violet-300">
                         Đang ghim
                       </span>
                     )}
@@ -200,7 +200,7 @@ export default function LiveQaProjector({
                     <button
                       type="button"
                       onClick={() => updateQuestion(q.id, { status: "approved" })}
-                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                      className="inline-flex items-center gap-1 rounded-sm bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
                     >
                       <Check className="h-4 w-4" />
                       Duyệt chiếu
@@ -208,7 +208,7 @@ export default function LiveQaProjector({
                     <button
                       type="button"
                       onClick={() => updateQuestion(q.id, { status: "rejected" })}
-                      className="rounded-xl bg-rose-600/20 p-2 text-rose-300 hover:bg-rose-600/30"
+                      className="rounded-sm bg-rose-600/20 p-2 text-rose-300 hover:bg-rose-600/30"
                       title="Từ chối"
                     >
                       <X className="h-4 w-4" />
@@ -219,7 +219,7 @@ export default function LiveQaProjector({
                     <button
                       type="button"
                       onClick={() => updateQuestion(q.id, { isPinned: !q.isPinned })}
-                      className={`rounded-xl p-2.5 transition ${
+                      className={`rounded-sm p-2.5 transition ${
                         q.isPinned
                           ? "bg-violet-600 text-white"
                           : "bg-slate-800 text-slate-300 hover:bg-slate-700"
@@ -233,7 +233,7 @@ export default function LiveQaProjector({
                       onClick={() =>
                         updateQuestion(q.id, { status: "answered", isPinned: false })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       Đã trả lời
@@ -243,7 +243,7 @@ export default function LiveQaProjector({
                   <button
                     type="button"
                     onClick={() => updateQuestion(q.id, { status: "approved" })}
-                    className="rounded-xl bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700"
+                    className="rounded-sm bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700"
                   >
                     Mở lại
                   </button>

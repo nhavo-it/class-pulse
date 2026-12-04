@@ -33,13 +33,13 @@ export function QrJoinModal({ open, onClose, pinCode, roomTitle, joinUrl }: QrMo
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl rounded-3xl border border-slate-700 bg-slate-900 p-8 text-center shadow-2xl"
+        className="relative w-full max-w-xl rounded-sm border border-slate-700 bg-slate-900 p-8 text-center shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+          className="absolute right-5 top-5 rounded-sm p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
           aria-label="Đóng cửa sổ QR"
         >
           <X className="h-6 w-6" />
@@ -50,7 +50,7 @@ export function QrJoinModal({ open, onClose, pinCode, roomTitle, joinUrl }: QrMo
         </p>
         <h2 className="mt-1 text-2xl font-extrabold text-white">{roomTitle}</h2>
 
-        <div className="mx-auto mt-6 inline-block rounded-3xl bg-white p-5 shadow-xl">
+        <div className="mx-auto mt-6 inline-block rounded-sm bg-white p-5 shadow-xl">
           <QRCodeSVG value={joinUrl} size={260} level="M" includeMargin={false} />
         </div>
 
@@ -67,7 +67,7 @@ export function QrJoinModal({ open, onClose, pinCode, roomTitle, joinUrl }: QrMo
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-700"
+            className="inline-flex items-center gap-2 rounded-sm border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-700"
           >
             {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
             {copied ? "Đã sao chép liên kết" : "Sao chép link vào phòng"}
@@ -76,7 +76,7 @@ export function QrJoinModal({ open, onClose, pinCode, roomTitle, joinUrl }: QrMo
             href={joinUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-sky-500"
+            className="inline-flex items-center gap-2 rounded-sm bg-sky-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-sky-500"
           >
             Mở tab Học sinh thử nghiệm
             <ExternalLink className="h-4 w-4" />

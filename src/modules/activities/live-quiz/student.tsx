@@ -81,8 +81,8 @@ export default function LiveQuizStudent({
   if (quizState.phase === "lobby") {
     return (
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <div className="w-full rounded-3xl border border-slate-800 bg-slate-900/90 p-8">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-400">
+        <div className="w-full rounded-sm border border-slate-800 bg-slate-900/90 p-8">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-sm bg-emerald-500/20 text-emerald-400">
             <Trophy className="h-8 w-8" />
           </div>
           <h2 className="mt-5 text-2xl font-extrabold text-white">Đã sẵn sàng đua điểm!</h2>
@@ -98,7 +98,7 @@ export default function LiveQuizStudent({
   if (quizState.phase === "question" && currentQ) {
     return (
       <div className="flex flex-1 flex-col gap-4">
-        <div className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3">
+        <div className="flex items-center justify-between rounded-sm border border-slate-800 bg-slate-900 px-4 py-3">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
             Câu {quizState.currentIndex + 1}
           </span>
@@ -112,12 +112,12 @@ export default function LiveQuizStudent({
           </span>
         </div>
 
-        <p className="rounded-2xl bg-slate-900/60 p-4 text-base font-bold leading-snug text-white">
+        <p className="rounded-sm bg-slate-900/60 p-4 text-base font-bold leading-snug text-white">
           {currentQ.prompt}
         </p>
 
         {selectedOption ? (
-          <div className="flex flex-1 flex-col items-center justify-center rounded-3xl border border-sky-500/30 bg-sky-500/10 p-6 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center rounded-sm border border-sky-500/30 bg-sky-500/10 p-6 text-center">
             <CheckCircle2 className="h-14 w-14 text-sky-400" />
             <h3 className="mt-4 text-xl font-extrabold text-white">
               Đã khóa đáp án {selectedOption}!
@@ -135,7 +135,7 @@ export default function LiveQuizStudent({
                   key={opt.id}
                   type="button"
                   onClick={() => handleSelectOption(opt.id)}
-                  className={`flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-2xl p-4 text-center text-white shadow-lg transition active:scale-95 ${style.cls}`}
+                  className={`flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-sm p-4 text-center text-white shadow-lg transition active:scale-95 ${style.cls}`}
                 >
                   <span className="text-3xl font-black leading-none">{style.shape}</span>
                   <span className="text-sm font-extrabold leading-tight line-clamp-3">
@@ -161,7 +161,7 @@ export default function LiveQuizStudent({
     return (
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <div
-          className={`w-full rounded-3xl border p-8 ${
+          className={`w-full rounded-sm border p-8 ${
             isCorrect
               ? "border-emerald-500/40 bg-emerald-500/15"
               : "border-rose-500/40 bg-rose-500/15"
@@ -197,7 +197,7 @@ export default function LiveQuizStudent({
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center">
-      <div className="w-full rounded-3xl border border-amber-500/30 bg-slate-900/90 p-8">
+      <div className="w-full rounded-sm border border-amber-500/30 bg-slate-900/90 p-8">
         <Trophy className="mx-auto h-14 w-14 text-amber-400" />
         <p className="mt-4 text-xs font-bold uppercase tracking-widest text-amber-400">
           {quizState.phase === "finished" ? "Kết thúc Live Quiz" : "Bảng xếp hạng"}

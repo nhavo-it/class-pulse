@@ -120,7 +120,7 @@ export default function StickyNotesProjector({
   return (
     <div className="mx-auto flex h-full max-w-7xl flex-col gap-4">
       {/* Header Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-800 bg-slate-900/85 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-slate-800 bg-slate-900/85 px-6 py-4">
         <div className="min-w-0 flex-1">
           {editingPrompt ? (
             <form
@@ -135,11 +135,11 @@ export default function StickyNotesProjector({
                 value={draftPrompt}
                 onChange={(e) => setDraftPrompt(e.target.value)}
                 autoFocus
-                className="w-full rounded-xl border border-indigo-500 bg-slate-950 px-3 py-2 text-lg font-bold text-white outline-none"
+                className="w-full rounded-sm border border-indigo-500 bg-slate-950 px-3 py-2 text-lg font-bold text-white outline-none"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white"
+                className="rounded-sm bg-indigo-600 px-4 py-2 text-sm font-bold text-white"
               >
                 Lưu
               </button>
@@ -164,11 +164,11 @@ export default function StickyNotesProjector({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl bg-slate-950 p-1 ring-1 ring-slate-800">
+          <div className="flex rounded-sm bg-slate-950 p-1 ring-1 ring-slate-800">
             <button
               type="button"
               onClick={() => setViewMode("clusters")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
+              className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-bold ${
                 viewMode === "clusters" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
               }`}
             >
@@ -178,7 +178,7 @@ export default function StickyNotesProjector({
             <button
               type="button"
               onClick={() => setViewMode("freeform")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
+              className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-bold ${
                 viewMode === "freeform" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
               }`}
             >
@@ -190,7 +190,7 @@ export default function StickyNotesProjector({
           <button
             type="button"
             onClick={handleSeedDemo}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
           >
             <Sparkles className="h-4 w-4 text-amber-400" />
             Thẻ mẫu
@@ -199,7 +199,7 @@ export default function StickyNotesProjector({
           <button
             type="button"
             onClick={() => onStickyNotesChange([])}
-            className="inline-flex items-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20"
+            className="inline-flex items-center gap-1 rounded-sm border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20"
           >
             <Trash2 className="h-4 w-4" />
             Xóa
@@ -215,11 +215,11 @@ export default function StickyNotesProjector({
               value={newClusterName}
               onChange={(e) => setNewClusterName(e.target.value)}
               placeholder="Tạo nhóm mới để gom thẻ (VD: Giải pháp kỹ thuật)..."
-              className="w-72 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-white placeholder-slate-500 outline-none focus:border-indigo-400"
+              className="w-72 rounded-sm border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-white placeholder-slate-500 outline-none focus:border-indigo-400"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-xl bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
+              className="inline-flex items-center gap-1 rounded-sm bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
             >
               <Plus className="h-3.5 w-3.5" />
               Thêm nhóm
@@ -234,11 +234,11 @@ export default function StickyNotesProjector({
               return (
                 <div
                   key={clusterName}
-                  className="flex flex-col gap-3 rounded-3xl border border-slate-800 bg-slate-900/60 p-4"
+                  className="flex flex-col gap-3 rounded-sm border border-slate-800 bg-slate-900/60 p-4"
                 >
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
                     <h3 className="text-sm font-extrabold text-white">{clusterName}</h3>
-                    <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-bold text-slate-300">
+                    <span className="rounded-sm bg-slate-800 px-2.5 py-0.5 text-xs font-bold text-slate-300">
                       {items.length}
                     </span>
                   </div>
@@ -251,7 +251,7 @@ export default function StickyNotesProjector({
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         style={{ backgroundColor: note.color }}
-                        className="group relative rounded-2xl p-4 text-slate-900 shadow-lg"
+                        className="group relative rounded-sm p-4 text-slate-900 shadow-lg"
                       >
                         <p className="text-base font-bold leading-snug">{note.content}</p>
                         <div className="mt-3 flex items-center justify-between gap-2 text-xs font-bold text-slate-700">
@@ -260,7 +260,7 @@ export default function StickyNotesProjector({
                             <select
                               value={note.clusterLabel || "Chưa phân nhóm"}
                               onChange={(e) => handleAssignCluster(note.id, e.target.value)}
-                              className="rounded-lg bg-black/10 px-1.5 py-0.5 text-[11px] font-bold text-slate-900 outline-none"
+                              className="rounded-sm bg-black/10 px-1.5 py-0.5 text-[11px] font-bold text-slate-900 outline-none"
                               title="Chuyển nhóm"
                             >
                               {allClusterNames.map((c) => (
@@ -269,14 +269,14 @@ export default function StickyNotesProjector({
                                 </option>
                               ))}
                             </select>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-black/10 px-2 py-0.5">
+                            <span className="inline-flex items-center gap-1 rounded-sm bg-black/10 px-2 py-0.5">
                               <Heart className="h-3.5 w-3.5 fill-rose-600 text-rose-600" />
                               {note.voterIds.length}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleHideNote(note.id)}
-                              className="rounded-lg p-1 text-slate-700 opacity-60 hover:bg-black/15 hover:opacity-100"
+                              className="rounded-sm p-1 text-slate-700 opacity-60 hover:bg-black/15 hover:opacity-100"
                               title="Ẩn thẻ này"
                             >
                               <EyeOff className="h-3.5 w-3.5" />
@@ -300,7 +300,7 @@ export default function StickyNotesProjector({
         /* Mode 2: Freeform Drag Canvas */
         <div
           ref={boardRef}
-          className="relative flex-1 overflow-hidden rounded-3xl border border-slate-800 bg-[radial-gradient(#1e293b_1px,transparent_1px)] bg-slate-950 [background-size:24px_24px]"
+          className="relative flex-1 overflow-hidden rounded-sm border border-slate-800 bg-[radial-gradient(#1e293b_1px,transparent_1px)] bg-slate-950 [background-size:24px_24px]"
         >
           {visibleNotes.length === 0 ? (
             <div className="flex h-full items-center justify-center text-slate-500">
@@ -317,13 +317,13 @@ export default function StickyNotesProjector({
                   backgroundColor: note.color,
                   transform: `translate3d(${note.x}px, ${note.y}px, 0)`,
                 }}
-                className={`absolute left-0 top-0 w-60 select-none rounded-2xl p-4 text-slate-900 shadow-xl ${
+                className={`absolute left-0 top-0 w-60 select-none rounded-sm p-4 text-slate-900 shadow-xl ${
                   draggingId === note.id ? "z-30 cursor-grabbing ring-4 ring-white" : "z-10 cursor-grab"
                 }`}
               >
                 <div className="mb-1 flex items-center justify-between text-slate-600">
                   <GripVertical className="h-4 w-4" />
-                  <span className="inline-flex items-center gap-1 rounded-full bg-black/10 px-2 py-0.5 text-xs font-bold text-slate-800">
+                  <span className="inline-flex items-center gap-1 rounded-sm bg-black/10 px-2 py-0.5 text-xs font-bold text-slate-800">
                     <Heart className="h-3 w-3 fill-rose-600 text-rose-600" />
                     {note.voterIds.length}
                   </span>

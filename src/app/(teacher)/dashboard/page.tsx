@@ -35,12 +35,18 @@ export default function TeacherDashboardPage() {
     let active = true;
     async function init() {
       try {
-        if (!demo) {
-          const supabase = getSupabaseBrowserClient();
-          const { data } = (await supabase?.auth.getUser()) ?? { data: { user: null } };
-          if (active && data.user?.email) {
-            setTeacherEmail(data.user.email);
-          }
+        const supabase = getSupabaseBrowserClient();
+        if (!supabase) {
+          router.replace("/login");
+          return;
+        }
+        const { data } = await supabase.auth.getUser();
+        if (!data.user || data.user.is_anonymous) {
+          router.replace("/login?next=/dashboard");
+          return;
+        }
+        if (active && data.user.email) {
+          setTeacherEmail(data.user.email);
         }
         const list = await fetchTeacherRooms();
         if (active) setRooms(list);
@@ -52,7 +58,7 @@ export default function TeacherDashboardPage() {
     return () => {
       active = false;
     };
-  }, [demo]);
+  }, [router]);
 
   const handleCreateRoom = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,18 +94,18 @@ export default function TeacherDashboardPage() {
 
   return (
     <div className="min-h-dvh bg-slate-950 text-slate-50">
-      <header className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <header className="w-full border-b border-slate-800/80 bg-slate-900/60 backdrop-blur">
+        <div className="flex w-full items-center justify-between px-6 py-4 lg:px-12">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+              className="rounded-sm p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
               aria-label="Quay lại trang chủ"
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-gradient-to-br from-indigo-500 to-sky-500">
                 <Zap className="h-4 w-4 text-white" />
               </div>
               <div>
@@ -119,7 +125,7 @@ export default function TeacherDashboardPage() {
             <Link
               href="/join"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
             >
               <QrCode className="h-4 w-4 text-sky-400" />
               Mở tab Học sinh
@@ -130,7 +136,7 @@ export default function TeacherDashboardPage() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white"
                 title="Đăng xuất tài khoản Google"
               >
                 <LogOut className="h-4 w-4 text-rose-400" />
@@ -141,12 +147,12 @@ export default function TeacherDashboardPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-10">
+      <main className="w-full px-6 py-8 lg:px-12">
         {/* Create Room Panel */}
-        <section className="rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 p-6 sm:p-8">
+        <section className="rounded-sm border border-indigo-500/30 bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
+              <div className="inline-flex items-center gap-1.5 rounded-sm bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
                 <Sparkles className="h-3.5 w-3.5" />
                 Khởi tạo phòng học trong 1 giây
               </div>
@@ -166,12 +172,12 @@ export default function TeacherDashboardPage() {
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="VD: Tin học 11 — Bài 4"
                 maxLength={60}
-                className="w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none ring-indigo-500/40 focus:border-indigo-400 focus:ring-4 sm:w-72"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950/80 px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none ring-indigo-500/40 focus:border-indigo-400 focus:ring-4 sm:w-72"
               />
               <button
                 type="submit"
                 disabled={creating}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500 disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500 disabled:opacity-50"
               >
                 <Plus className="h-5 w-5" />
                 {creating ? "Đang tạo..." : "Tạo & Chiếu ngay"}
@@ -180,7 +186,7 @@ export default function TeacherDashboardPage() {
           </div>
 
           {error && (
-            <div className="mt-4 flex items-center gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300">
+            <div className="mt-4 flex items-center gap-2 rounded-sm border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -203,11 +209,11 @@ export default function TeacherDashboardPage() {
           </div>
 
           {loading ? (
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-12 text-center text-sm text-slate-400">
+            <div className="rounded-sm border border-slate-800 bg-slate-900/40 p-12 text-center text-sm text-slate-400">
               Đang tải danh sách phòng học...
             </div>
           ) : rooms.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-slate-800 bg-slate-900/40 p-12 text-center">
+            <div className="rounded-sm border border-dashed border-slate-800 bg-slate-900/40 p-12 text-center">
               <Presentation className="mx-auto h-12 w-12 text-slate-600" />
               <p className="mt-4 text-base font-semibold text-slate-300">
                 Chưa có phòng học nào được tạo
@@ -219,7 +225,7 @@ export default function TeacherDashboardPage() {
                 type="button"
                 onClick={handleQuickDemo}
                 disabled={creating}
-                className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-slate-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-700"
+                className="mt-6 inline-flex items-center gap-2 rounded-sm bg-slate-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-700"
               >
                 <Sparkles className="h-4 w-4 text-amber-400" />
                 Mở phòng mẫu ngay
@@ -230,11 +236,11 @@ export default function TeacherDashboardPage() {
               {rooms.map((room) => (
                 <div
                   key={room.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition hover:border-slate-700"
+                  className="flex flex-col justify-between rounded-sm border border-slate-800 bg-slate-900/70 p-5 transition hover:border-slate-700"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                         Đang mở
                       </span>
@@ -251,7 +257,7 @@ export default function TeacherDashboardPage() {
                   <div className="mt-5 flex items-center gap-2">
                     <Link
                       href={`/projector/${room.id}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-500"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-500"
                     >
                       <Presentation className="h-4 w-4" />
                       Mở Máy chiếu
@@ -259,7 +265,7 @@ export default function TeacherDashboardPage() {
                     <Link
                       href={`/join?pin=${room.pinCode}`}
                       target="_blank"
-                      className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
+                      className="inline-flex items-center justify-center gap-1 rounded-sm border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
                       title="Mở giao diện Học sinh ở tab mới để thử Realtime"
                     >
                       <Users className="h-4 w-4 text-sky-400" />

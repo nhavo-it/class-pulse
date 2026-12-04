@@ -274,7 +274,7 @@ export default function LuckyWheelProjector({
   return (
     <div className="mx-auto grid h-full max-w-6xl gap-6 lg:grid-cols-[1fr_340px]">
       {/* Left: 2D Canvas Wheel Stage */}
-      <div className="relative flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+      <div className="relative flex flex-col items-center justify-center rounded-sm border border-slate-800 bg-slate-900/70 p-6">
         <div className="flex w-full items-center justify-center">
           <canvas ref={canvasRef} className="max-w-full drop-shadow-2xl" />
         </div>
@@ -283,7 +283,7 @@ export default function LuckyWheelProjector({
           type="button"
           onClick={handleSpin}
           disabled={spinning || names.length === 0}
-          className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-600 px-10 py-4 text-xl font-black uppercase tracking-wider text-white shadow-xl shadow-rose-600/30 transition hover:brightness-110 active:scale-95 disabled:opacity-50"
+          className="mt-6 inline-flex items-center gap-3 rounded-sm bg-gradient-to-r from-amber-500 to-rose-600 px-10 py-4 text-xl font-black uppercase tracking-wider text-white shadow-xl shadow-rose-600/30 transition hover:brightness-110 active:scale-95 disabled:opacity-50"
         >
           <Play className="h-6 w-6 fill-current" />
           {spinning ? "Đang quay..." : "Quay số ngay"}
@@ -291,16 +291,16 @@ export default function LuckyWheelProjector({
 
         {/* Winner Celebration Overlay */}
         {winnerModal && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center rounded-3xl bg-slate-950/85 p-6 backdrop-blur-sm">
-            <div className="relative w-full max-w-md rounded-3xl border border-amber-400/40 bg-slate-900 p-8 text-center shadow-2xl">
+          <div className="absolute inset-0 z-20 flex items-center justify-center rounded-sm bg-slate-950/85 p-6 backdrop-blur-sm">
+            <div className="relative w-full max-w-md rounded-sm border border-amber-400/40 bg-slate-900 p-8 text-center shadow-2xl">
               <button
                 type="button"
                 onClick={() => setWinnerModal(null)}
-                className="absolute right-4 top-4 rounded-xl p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="absolute right-4 top-4 rounded-sm p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-sm bg-amber-500/20 text-amber-400">
                 <Trophy className="h-9 w-9" />
               </div>
               <p className="mt-4 text-xs font-bold uppercase tracking-widest text-amber-400">
@@ -311,7 +311,7 @@ export default function LuckyWheelProjector({
                 <button
                   type="button"
                   onClick={handleConfirmWinner}
-                  className="rounded-xl bg-amber-500 px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-amber-400"
+                  className="rounded-sm bg-amber-500 px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-amber-400"
                 >
                   {excludeWinner ? "Loại khỏi vòng quay & Tiếp tục" : "Tiếp tục quay"}
                 </button>
@@ -322,7 +322,7 @@ export default function LuckyWheelProjector({
       </div>
 
       {/* Right: Roster Input, Excel Import & Options */}
-      <aside className="flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900/80 p-5">
+      <aside className="flex flex-col gap-4 rounded-sm border border-slate-800 bg-slate-900/80 p-5">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-bold text-white">Danh sách lớp ({names.length})</h3>
@@ -331,7 +331,7 @@ export default function LuckyWheelProjector({
           <button
             type="button"
             onClick={() => handleTextApply(DEFAULT_WHEEL_NAMES.join("\n"))}
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-sm p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
             title="Khôi phục danh sách mẫu"
           >
             <RotateCcw className="h-4 w-4" />
@@ -339,7 +339,7 @@ export default function LuckyWheelProjector({
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+          <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
             <FileSpreadsheet className="h-4 w-4 text-emerald-400" />
             Nhập Excel
             <input
@@ -353,7 +353,7 @@ export default function LuckyWheelProjector({
             type="button"
             onClick={handleLoadOnlineStudents}
             disabled={onlineStudents.length === 0}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700 disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700 disabled:opacity-40"
           >
             <Users className="h-4 w-4 text-sky-400" />
             HS Online ({onlineStudents.length})
@@ -365,10 +365,10 @@ export default function LuckyWheelProjector({
           onChange={(e) => handleTextApply(e.target.value)}
           rows={10}
           placeholder="Dán danh sách lớp vào đây..."
-          className="flex-1 resize-none rounded-2xl border border-slate-700 bg-slate-950 p-3 text-sm leading-relaxed text-slate-100 outline-none focus:border-amber-400"
+          className="flex-1 resize-none rounded-sm border border-slate-700 bg-slate-950 p-3 text-sm leading-relaxed text-slate-100 outline-none focus:border-amber-400"
         />
 
-        <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs font-semibold text-slate-300">
+        <label className="flex cursor-pointer items-center justify-between rounded-sm border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs font-semibold text-slate-300">
           <span>Tự loại trừ người đã trúng</span>
           <input
             type="checkbox"
@@ -379,7 +379,7 @@ export default function LuckyWheelProjector({
         </label>
 
         {winnersHistory.length > 0 && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+          <div className="rounded-sm border border-slate-800 bg-slate-950/70 p-3">
             <div className="flex items-center gap-1.5 text-xs font-bold text-amber-400">
               <Sparkles className="h-3.5 w-3.5" />
               Đã trúng ({winnersHistory.length})
@@ -388,7 +388,7 @@ export default function LuckyWheelProjector({
               {winnersHistory.slice(0, 8).map((w, i) => (
                 <span
                   key={`${w}-${i}`}
-                  className="rounded-lg bg-slate-800 px-2 py-1 text-xs font-medium text-slate-200"
+                  className="rounded-sm bg-slate-800 px-2 py-1 text-xs font-medium text-slate-200"
                 >
                   {i + 1}. {w}
                 </span>

@@ -2,6 +2,7 @@
 
 import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import {
   Activity,
@@ -34,6 +35,7 @@ import {
   switchRoomActivity,
 } from "@/lib/data/room-repository";
 import { RoomRealtimeTransport } from "@/lib/realtime/room-transport";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
   ActivityType,
   BuzzerState,
@@ -108,6 +110,7 @@ export default function ProjectorRoomPage({
   params: Promise<{ roomId: string }>;
 }) {
   const { roomId } = use(params);
+  const router = useRouter();
   const [room, setRoom] = useState<RoomInfo | null>(null);
   const [activeType, setActiveType] = useState<ActivityType>("word_cloud");
   const [connectionState, setConnectionState] = useState<ConnectionState>("connecting");
@@ -197,11 +200,22 @@ export default function ProjectorRoomPage({
     timerSync,
   ]);
 
-  // Load room & initial persisted items (Supabase Production hoặc Local Demo)
+  // Kiểm tra bắt buộc Giáo viên đã đăng nhập Google trước khi tải phòng học
   useEffect(() => {
     let active = true;
-    loadRoomHydration(roomId)
-      .then((bundle) => {
+    async function hydrateAuthorizedRoom() {
+      try {
+        const supabase = getSupabaseBrowserClient();
+        if (!supabase) {
+          router.replace(`/login?next=/projector/${roomId}`);
+          return;
+        }
+        const { data } = await supabase.auth.getUser();
+        if (!data.user || data.user.is_anonymous) {
+          router.replace(`/login?next=/projector/${roomId}`);
+          return;
+        }
+        const bundle = await loadRoomHydration(roomId);
         if (!active || !bundle) return;
         setRoom(bundle.room);
         setActiveType(bundle.room.activeActivityType);
@@ -209,14 +223,15 @@ export default function ProjectorRoomPage({
         setWordEntries(bundle.wordEntries);
         setStickyNotes(bundle.stickyNotes);
         setQaQuestions(bundle.qaQuestions);
-      })
-      .finally(() => {
+      } finally {
         if (active) setLoadingRoom(false);
-      });
+      }
+    }
+    void hydrateAuthorizedRoom();
     return () => {
       active = false;
     };
-  }, [roomId]);
+  }, [roomId, router]);
 
   // Connect Realtime Transport (Teacher Role)
   useEffect(() => {
@@ -541,7 +556,7 @@ export default function ProjectorRoomPage({
         </p>
         <Link
           href="/dashboard"
-          className="mt-6 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-500"
+          className="mt-6 rounded-sm bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-500"
         >
           Về Bảng điều khiển
         </Link>
@@ -558,7 +573,7 @@ export default function ProjectorRoomPage({
         <div className="flex items-center gap-2.5 min-w-0">
           <Link
             href="/dashboard"
-            className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-sm p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
             title="Quay lại Dashboard"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -582,7 +597,7 @@ export default function ProjectorRoomPage({
         <button
           type="button"
           onClick={() => setQrOpen(true)}
-          className="flex items-center gap-2.5 rounded-2xl border border-sky-500/40 bg-sky-500/10 px-3.5 py-1.5 transition hover:bg-sky-500/20"
+          className="flex items-center gap-2.5 rounded-sm border border-sky-500/40 bg-sky-500/10 px-3.5 py-1.5 transition hover:bg-sky-500/20"
           title="Phóng to mã QR cho cả lớp quét"
         >
           <QrCode className="h-5 w-5 text-sky-400" />
@@ -601,7 +616,7 @@ export default function ProjectorRoomPage({
           <button
             type="button"
             onClick={() => setShowTimer((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-bold transition ${
               showTimer
                 ? "border-indigo-400 bg-indigo-600 text-white"
                 : "border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700"
@@ -615,7 +630,7 @@ export default function ProjectorRoomPage({
           <button
             type="button"
             onClick={() => setShowNoiseMeter((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-bold transition ${
               showNoiseMeter
                 ? "border-emerald-400 bg-emerald-600 text-white"
                 : "border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700"
@@ -629,7 +644,7 @@ export default function ProjectorRoomPage({
           <button
             type="button"
             onClick={() => setParticipantsOpen(true)}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-800/80 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-700"
+            className="flex items-center gap-1.5 rounded-sm border border-slate-700/80 bg-slate-800/80 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-700"
             title="Xem danh sách học sinh trực tuyến & quản lý (Kick)"
           >
             <Users className="h-4 w-4 text-emerald-400" />
@@ -640,7 +655,7 @@ export default function ProjectorRoomPage({
             href={joinUrl}
             target="_blank"
             rel="noreferrer"
-            className="hidden items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700 xl:inline-flex"
+            className="hidden items-center gap-1 rounded-sm border border-slate-700 bg-slate-800/80 px-2.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700 xl:inline-flex"
             title="Mở tab Học sinh thử nghiệm"
           >
             Tab HS
@@ -650,7 +665,7 @@ export default function ProjectorRoomPage({
           <button
             type="button"
             onClick={handleToggleSound}
-            className="rounded-xl border border-slate-700 bg-slate-800/80 p-2 text-slate-300 transition hover:bg-slate-700 hover:text-white"
+            className="rounded-sm border border-slate-700 bg-slate-800/80 p-2 text-slate-300 transition hover:bg-slate-700 hover:text-white"
             aria-label={soundMuted ? "Bật âm thanh" : "Tắt âm thanh"}
           >
             {soundMuted ? <VolumeX className="h-4 w-4 text-rose-400" /> : <Volume2 className="h-4 w-4" />}
@@ -659,7 +674,7 @@ export default function ProjectorRoomPage({
           <button
             type="button"
             onClick={handleToggleFullscreen}
-            className="rounded-xl border border-slate-700 bg-slate-800/80 p-2 text-slate-300 transition hover:bg-slate-700 hover:text-white"
+            className="rounded-sm border border-slate-700 bg-slate-800/80 p-2 text-slate-300 transition hover:bg-slate-700 hover:text-white"
             aria-label="Toàn màn hình"
           >
             {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
@@ -767,7 +782,7 @@ export default function ProjectorRoomPage({
 
       {/* Bottom Activity Switcher Dock (All 9 Interactive Modules) */}
       <footer className="flex shrink-0 items-center justify-center border-t border-slate-800/80 bg-slate-900/90 px-3 py-2 backdrop-blur">
-        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto rounded-2xl bg-slate-950/90 p-1.5 ring-1 ring-slate-800">
+        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto rounded-sm bg-slate-950/90 p-1.5 ring-1 ring-slate-800">
           {ACTIVITY_LIST.map((mod, idx) => {
             const Icon = ACTIVITY_ICONS[mod.type];
             const isActive = activeType === mod.type;
@@ -780,7 +795,7 @@ export default function ProjectorRoomPage({
                 <button
                   type="button"
                   onClick={() => handleSwitchActivity(mod.type)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm px-3 py-2 text-xs font-bold transition ${
                     isActive
                       ? `bg-gradient-to-r ${mod.accentClass} text-white shadow-lg`
                       : "text-slate-400 hover:bg-slate-800 hover:text-white"

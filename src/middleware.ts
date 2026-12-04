@@ -1,8 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 
-function isSupabaseProductionMode(): boolean {
-  if (process.env.NEXT_PUBLIC_DEMO_MODE === "true") return false;
+function hasSupabaseCredentials(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return false;
@@ -11,8 +10,18 @@ function isSupabaseProductionMode(): boolean {
 }
 
 export async function middleware(request: NextRequest) {
-  // Trong Local Demo Mode, cho phép vào thẳng Dashboard & Projector không cần Google OAuth
-  if (!isSupabaseProductionMode()) {
+  const pathname = request.nextUrl.pathname;
+  const isTeacherRoute =
+    pathname.startsWith("/dashboard") || pathname.startsWith("/projector");
+
+  // Bắt buộc Giáo viên phải đăng nhập Google mới được vào /dashboard và /projector/*
+  if (!hasSupabaseCredentials()) {
+    if (isTeacherRoute) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/login";
+      loginUrl.searchParams.set("next", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
     return NextResponse.next();
   }
 
@@ -49,11 +58,7 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
-  const isTeacherRoute =
-    pathname.startsWith("/dashboard") || pathname.startsWith("/projector");
-
-  // Chặn người chưa đăng nhập hoặc tài khoản Anonymous (học sinh) truy cập khu vực Giáo viên
+  // Chỉ cho phép tài khoản Giáo viên đăng nhập Google (chặn chưa đăng nhập và chặn Anonymous Auth học sinh)
   const isAuthenticatedTeacher = Boolean(user && !user.is_anonymous);
 
   if (isTeacherRoute && !isAuthenticatedTeacher) {

@@ -289,9 +289,9 @@ export default function LiveQuizProjector({
   if (quizState.phase === "lobby") {
     return (
       <div className="mx-auto grid h-full max-w-6xl gap-6 lg:grid-cols-[1fr_380px]">
-        <div className="flex flex-col justify-between rounded-3xl border border-slate-800 bg-gradient-to-br from-emerald-950/50 via-slate-900 to-slate-900 p-8">
+        <div className="flex flex-col justify-between rounded-sm border border-slate-800 bg-gradient-to-br from-emerald-950/50 via-slate-900 to-slate-900 p-8">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
               <Trophy className="h-3.5 w-3.5" />
               Live Quiz Đua Điểm
             </span>
@@ -309,12 +309,12 @@ export default function LiveQuizProjector({
               type="button"
               onClick={handleStartQuiz}
               disabled={questions.length === 0}
-              className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-8 py-4 text-xl font-black text-white shadow-xl shadow-emerald-600/30 transition hover:brightness-110 active:scale-95"
+              className="inline-flex items-center gap-3 rounded-sm bg-gradient-to-r from-emerald-500 to-teal-600 px-8 py-4 text-xl font-black text-white shadow-xl shadow-emerald-600/30 transition hover:brightness-110 active:scale-95"
             >
               <Play className="h-6 w-6 fill-current" />
               Bắt đầu Quiz ({questions.length} câu)
             </button>
-            <div className="flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm font-bold text-slate-200">
+            <div className="flex items-center gap-2 rounded-sm border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm font-bold text-slate-200">
               <Users className="h-5 w-5 text-sky-400" />
               {onlineStudents.length} học sinh đã sẵn sàng
             </div>
@@ -322,13 +322,13 @@ export default function LiveQuizProjector({
         </div>
 
         {/* Question Manager Side Panel */}
-        <aside className="flex flex-col gap-3 rounded-3xl border border-slate-800 bg-slate-900/80 p-5">
+        <aside className="flex flex-col gap-3 rounded-sm border border-slate-800 bg-slate-900/80 p-5">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-white">Danh sách câu hỏi ({questions.length})</h3>
             <button
               type="button"
               onClick={() => setShowAddForm((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-500"
+              className="inline-flex items-center gap-1 rounded-sm bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-500"
             >
               <Plus className="h-3.5 w-3.5" />
               Thêm câu
@@ -343,40 +343,40 @@ export default function LiveQuizProjector({
                 rows={2}
                 placeholder="Nội dung câu hỏi..."
                 required
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-white outline-none"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950 p-2.5 text-white outline-none"
               />
               <input
                 value={newOptA}
                 onChange={(e) => setNewOptA(e.target.value)}
                 placeholder="Đáp án A"
                 required
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
               />
               <input
                 value={newOptB}
                 onChange={(e) => setNewOptB(e.target.value)}
                 placeholder="Đáp án B"
                 required
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
               />
               <input
                 value={newOptC}
                 onChange={(e) => setNewOptC(e.target.value)}
                 placeholder="Đáp án C"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
               />
               <input
                 value={newOptD}
                 onChange={(e) => setNewOptD(e.target.value)}
                 placeholder="Đáp án D"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
+                className="w-full rounded-sm border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none"
               />
               <div className="flex items-center justify-between pt-1">
                 <span className="font-semibold text-slate-400">Đáp án đúng:</span>
                 <select
                   value={newCorrect}
                   onChange={(e) => setNewCorrect(e.target.value as QuizOption["id"])}
-                  className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-bold text-emerald-400"
+                  className="rounded-sm border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-bold text-emerald-400"
                 >
                   <option value="A">A</option>
                   <option value="B">B</option>
@@ -386,7 +386,7 @@ export default function LiveQuizProjector({
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-emerald-600 py-2.5 font-bold text-white hover:bg-emerald-500"
+                className="w-full rounded-sm bg-emerald-600 py-2.5 font-bold text-white hover:bg-emerald-500"
               >
                 Lưu câu hỏi
               </button>
@@ -396,7 +396,7 @@ export default function LiveQuizProjector({
               {questions.map((q, idx) => (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5"
+                  className="rounded-sm border border-slate-800 bg-slate-950/80 p-3.5"
                 >
                   <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
                     <span>Câu {idx + 1}</span>
@@ -429,7 +429,7 @@ export default function LiveQuizProjector({
     return (
       <div className="mx-auto flex h-full max-w-6xl flex-col justify-between gap-5">
         {/* Top Meta & Countdown */}
-        <div className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/90 px-6 py-4">
+        <div className="flex items-center justify-between rounded-sm border border-slate-800 bg-slate-900/90 px-6 py-4">
           <div className="text-sm font-extrabold text-slate-300">
             Câu {quizState.currentIndex + 1} / {questions.length}
           </div>
@@ -437,7 +437,7 @@ export default function LiveQuizProjector({
           <div className="flex items-center gap-3">
             {!isReveal ? (
               <div
-                className={`inline-flex items-center gap-2 rounded-2xl px-5 py-2 font-mono text-2xl font-black ${
+                className={`inline-flex items-center gap-2 rounded-sm px-5 py-2 font-mono text-2xl font-black ${
                   timeLeftSec <= 5
                     ? "bg-rose-500/20 text-rose-400 animate-pulse"
                     : "bg-indigo-500/20 text-indigo-300"
@@ -447,7 +447,7 @@ export default function LiveQuizProjector({
                 {timeLeftSec}s
               </div>
             ) : (
-              <span className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500/20 px-4 py-2 text-sm font-black text-emerald-300">
+              <span className="inline-flex items-center gap-2 rounded-sm bg-emerald-500/20 px-4 py-2 text-sm font-black text-emerald-300">
                 <CheckCircle2 className="h-5 w-5" />
                 Đáp án đúng: {quizState.revealedCorrectOptionId}
               </span>
@@ -455,14 +455,14 @@ export default function LiveQuizProjector({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-slate-800 px-3.5 py-2 text-sm font-bold text-white">
+            <div className="rounded-sm bg-slate-800 px-3.5 py-2 text-sm font-bold text-white">
               Đã nộp: <span className="text-sky-400">{quizState.answeredCount}</span>
             </div>
             {!isReveal ? (
               <button
                 type="button"
                 onClick={revealCurrentQuestion}
-                className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-amber-400"
+                className="rounded-sm bg-amber-500 px-4 py-2 text-sm font-extrabold text-slate-950 hover:bg-amber-400"
               >
                 Chốt & Hiện đáp án
               </button>
@@ -470,7 +470,7 @@ export default function LiveQuizProjector({
               <button
                 type="button"
                 onClick={handleShowLeaderboard}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-5 py-2 text-sm font-extrabold text-slate-950 hover:bg-emerald-400"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-500 px-5 py-2 text-sm font-extrabold text-slate-950 hover:bg-emerald-400"
               >
                 Bảng xếp hạng
                 <ChevronRight className="h-4 w-4" />
@@ -480,7 +480,7 @@ export default function LiveQuizProjector({
         </div>
 
         {/* Question Prompt */}
-        <div className="flex flex-1 flex-col justify-center rounded-3xl border border-slate-800 bg-slate-900/70 px-8 py-6 text-center">
+        <div className="flex flex-1 flex-col justify-center rounded-sm border border-slate-800 bg-slate-900/70 px-8 py-6 text-center">
           <h2 className="text-3xl font-black leading-snug text-white sm:text-4xl">
             {q.prompt}
           </h2>
@@ -499,7 +499,7 @@ export default function LiveQuizProjector({
                       initial={{ height: 4 }}
                       animate={{ height: `${Math.max(10, pct)}%` }}
                       transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                      className={`w-full rounded-t-xl ${OPTION_STYLES[opt.id].bar} ${
+                      className={`w-full rounded-t-sm ${OPTION_STYLES[opt.id].bar} ${
                         isCorrect ? "ring-4 ring-white" : "opacity-55"
                       }`}
                     />
@@ -522,13 +522,13 @@ export default function LiveQuizProjector({
             return (
               <div
                 key={opt.id}
-                className={`flex items-center gap-4 rounded-2xl p-5 text-white shadow-lg transition ${
+                className={`flex items-center gap-4 rounded-sm p-5 text-white shadow-lg transition ${
                   style.bg
                 } ${dimmed ? "opacity-35" : "opacity-100"} ${
                   isCorrect ? "ring-4 ring-white scale-[1.01]" : ""
                 }`}
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-black/25 text-2xl font-black">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-black/25 text-2xl font-black">
                   {style.shape}
                 </div>
                 <span className="text-xl font-extrabold leading-tight">{opt.text}</span>
@@ -543,7 +543,7 @@ export default function LiveQuizProjector({
   // ==================== VIEW 4: LEADERBOARD / FINISHED ====================
   const isFinished = quizState.phase === "finished";
   return (
-    <div className="mx-auto flex h-full max-w-4xl flex-col justify-between gap-6 rounded-3xl border border-slate-800 bg-slate-900/80 p-8">
+    <div className="mx-auto flex h-full max-w-4xl flex-col justify-between gap-6 rounded-sm border border-slate-800 bg-slate-900/80 p-8">
       <div className="flex items-center justify-between">
         <div>
           <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
@@ -558,7 +558,7 @@ export default function LiveQuizProjector({
           <button
             type="button"
             onClick={handleResetLobby}
-            className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-indigo-500"
+            className="inline-flex items-center gap-2 rounded-sm bg-indigo-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-indigo-500"
           >
             <RotateCcw className="h-4 w-4" />
             Chơi lại từ đầu
@@ -567,7 +567,7 @@ export default function LiveQuizProjector({
           <button
             type="button"
             onClick={() => startQuestionAtIndex(quizState.currentIndex + 1)}
-            className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3 text-base font-extrabold text-slate-950 hover:bg-emerald-400"
+            className="inline-flex items-center gap-2 rounded-sm bg-emerald-500 px-6 py-3 text-base font-extrabold text-slate-950 hover:bg-emerald-400"
           >
             Câu tiếp theo
             <ChevronRight className="h-5 w-5" />
@@ -588,7 +588,7 @@ export default function LiveQuizProjector({
               layout
               layoutId={`lb-${entry.participantId}`}
               transition={{ type: "spring", stiffness: 260, damping: 25 }}
-              className={`flex items-center justify-between rounded-2xl border px-5 py-4 ${
+              className={`flex items-center justify-between rounded-sm border px-5 py-4 ${
                 idx === 0
                   ? "border-amber-400/50 bg-amber-500/15"
                   : idx === 1
@@ -600,7 +600,7 @@ export default function LiveQuizProjector({
             >
               <div className="flex items-center gap-4">
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl text-lg font-black ${
+                  className={`flex h-10 w-10 items-center justify-center rounded-sm text-lg font-black ${
                     idx === 0
                       ? "bg-amber-400 text-slate-950"
                       : idx === 1
@@ -616,7 +616,7 @@ export default function LiveQuizProjector({
               </div>
               <div className="flex items-center gap-3">
                 {entry.lastDelta > 0 && (
-                  <span className="rounded-lg bg-emerald-500/20 px-2.5 py-1 text-xs font-extrabold text-emerald-300">
+                  <span className="rounded-sm bg-emerald-500/20 px-2.5 py-1 text-xs font-extrabold text-emerald-300">
                     +{entry.lastDelta}
                   </span>
                 )}

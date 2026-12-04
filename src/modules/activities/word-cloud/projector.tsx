@@ -140,7 +140,7 @@ export default function WordCloudProjector({
   return (
     <div className="mx-auto flex h-full max-w-6xl flex-col gap-4">
       {/* Header Prompt & Teacher Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-800 bg-slate-900/80 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-slate-800 bg-slate-900/80 px-6 py-4">
         <div className="min-w-0 flex-1">
           {editingPrompt ? (
             <form onSubmit={handleSavePrompt} className="flex items-center gap-2">
@@ -149,11 +149,11 @@ export default function WordCloudProjector({
                 value={draftPrompt}
                 onChange={(e) => setDraftPrompt(e.target.value)}
                 autoFocus
-                className="w-full rounded-xl border border-indigo-500 bg-slate-950 px-3 py-2 text-lg font-bold text-white outline-none"
+                className="w-full rounded-sm border border-indigo-500 bg-slate-950 px-3 py-2 text-lg font-bold text-white outline-none"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-500"
+                className="rounded-sm bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-500"
               >
                 Lưu
               </button>
@@ -182,7 +182,7 @@ export default function WordCloudProjector({
           <button
             type="button"
             onClick={handleSeedDemo}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700"
           >
             <Sparkles className="h-4 w-4 text-amber-400" />
             Thêm từ mẫu
@@ -190,7 +190,7 @@ export default function WordCloudProjector({
           <button
             type="button"
             onClick={() => onWordLockedChange(!wordLocked)}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-xs font-bold transition ${
               wordLocked
                 ? "bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40"
                 : "border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
@@ -202,7 +202,7 @@ export default function WordCloudProjector({
           <button
             type="button"
             onClick={() => onWordEntriesChange([])}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20"
             title="Xóa toàn bộ đám mây từ"
           >
             <Trash2 className="h-4 w-4" />
@@ -212,7 +212,7 @@ export default function WordCloudProjector({
       </div>
 
       {/* Main Animated Word Cloud Stage */}
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-b from-slate-900/90 to-slate-950 p-6 sm:p-10">
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-sm border border-slate-800/90 bg-gradient-to-b from-slate-900/90 to-slate-950 p-6 sm:p-10">
         {aggregatedWords.length === 0 ? (
           <div className="text-center">
             <p className="text-2xl font-bold text-slate-400">
@@ -240,7 +240,7 @@ export default function WordCloudProjector({
                     color: item.color,
                     textShadow: "0 2px 14px rgba(0, 0, 0, 0.45)",
                   }}
-                  className="group relative cursor-pointer select-none rounded-2xl bg-slate-800/45 px-4 py-1.5 font-black leading-none tracking-tight ring-1 ring-white/10 transition hover:bg-slate-800/90"
+                  className="group relative cursor-pointer select-none rounded-sm bg-slate-800/45 px-4 py-1.5 font-black leading-none tracking-tight ring-1 ring-white/10 transition hover:bg-slate-800/90"
                   title={`"${item.label}" (${item.count} lượt) — Bấm để ẩn từ này`}
                 >
                   <span style={{ color: item.color }}>{item.label}</span>

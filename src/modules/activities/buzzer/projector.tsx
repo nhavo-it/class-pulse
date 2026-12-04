@@ -45,7 +45,7 @@ export default function BuzzerProjector({
   return (
     <div className="mx-auto flex h-full max-w-5xl flex-col justify-between gap-6">
       {/* Header Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-800 bg-slate-900/85 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-slate-800 bg-slate-900/85 px-6 py-4">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-rose-400">
             <BellRing className="h-3.5 w-3.5" />
@@ -61,11 +61,11 @@ export default function BuzzerProjector({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-300 sm:flex">
+          <label className="hidden items-center gap-2 rounded-sm border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-300 sm:flex">
             <ShieldCheck className="h-4 w-4 text-emerald-400" />
             Chống bấm sớm & giả mạo đồng hồ
           </label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-300">
+          <label className="flex cursor-pointer items-center gap-2 rounded-sm border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-300">
             <input
               type="checkbox"
               checked={autoLockOnFirst}
@@ -79,7 +79,7 @@ export default function BuzzerProjector({
 
       {/* Main Winner Spotlight & Top 5 Ranking */}
       <div className="grid flex-1 gap-6 md:grid-cols-[1.2fr_1fr]">
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-950 p-8 text-center">
+        <div className="flex flex-col items-center justify-center rounded-sm border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-950 p-8 text-center">
           {winner ? (
             <motion.div
               key={winner.participantId}
@@ -88,14 +88,14 @@ export default function BuzzerProjector({
               transition={{ type: "spring", stiffness: 320, damping: 20 }}
               className="w-full"
             >
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-rose-500/20 text-rose-400 ring-2 ring-rose-500/50">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-sm bg-rose-500/20 text-rose-400 ring-2 ring-rose-500/50">
                 <Zap className="h-10 w-10 fill-current" />
               </div>
               <p className="mt-4 text-xs font-bold uppercase tracking-widest text-amber-400">
                 Người bấm nhanh nhất (#1)
               </p>
               <h3 className="mt-2 text-5xl font-black text-white">{winner.participantName}</h3>
-              <div className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-emerald-500/15 px-5 py-2 font-mono text-2xl font-black text-emerald-300">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-sm bg-emerald-500/15 px-5 py-2 font-mono text-2xl font-black text-emerald-300">
                 {winner.deltaMs} ms
               </div>
             </motion.div>
@@ -124,7 +124,7 @@ export default function BuzzerProjector({
               <button
                 type="button"
                 onClick={handleOpenRound}
-                className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 px-8 py-4 text-lg font-black text-white shadow-xl shadow-rose-600/30 transition hover:brightness-110 active:scale-95"
+                className="inline-flex items-center gap-2.5 rounded-sm bg-gradient-to-r from-rose-600 to-amber-500 px-8 py-4 text-lg font-black text-white shadow-xl shadow-rose-600/30 transition hover:brightness-110 active:scale-95"
               >
                 <Play className="h-5 w-5 fill-current" />
                 Mở chuông ngay
@@ -133,7 +133,7 @@ export default function BuzzerProjector({
               <button
                 type="button"
                 onClick={handleLockRound}
-                className="inline-flex items-center gap-2 rounded-2xl bg-slate-800 px-6 py-4 text-base font-extrabold text-white hover:bg-slate-700"
+                className="inline-flex items-center gap-2 rounded-sm bg-slate-800 px-6 py-4 text-base font-extrabold text-white hover:bg-slate-700"
               >
                 <Lock className="h-5 w-5 text-amber-400" />
                 Khóa chuông
@@ -143,7 +143,7 @@ export default function BuzzerProjector({
             <button
               type="button"
               onClick={handleResetIdle}
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-900 px-5 py-4 text-base font-bold text-slate-300 hover:bg-slate-800 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-sm border border-slate-700 bg-slate-900 px-5 py-4 text-base font-bold text-slate-300 hover:bg-slate-800 hover:text-white"
             >
               <RotateCcw className="h-5 w-5" />
               Reset
@@ -152,7 +152,7 @@ export default function BuzzerProjector({
         </div>
 
         {/* Right: Top 5 Order Table */}
-        <aside className="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/80 p-6">
+        <aside className="flex flex-col rounded-sm border border-slate-800 bg-slate-900/80 p-6">
           <h3 className="text-base font-extrabold text-white">
             Thứ tự bấm nhanh nhất ({buzzerState.presses.length})
           </h3>
@@ -169,7 +169,7 @@ export default function BuzzerProjector({
                     key={press.participantId}
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className={`flex items-center justify-between rounded-2xl border px-4 py-3 ${
+                    className={`flex items-center justify-between rounded-sm border px-4 py-3 ${
                       idx === 0
                         ? "border-amber-400/50 bg-amber-500/15"
                         : "border-slate-800 bg-slate-950/70"
@@ -177,7 +177,7 @@ export default function BuzzerProjector({
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-black ${
+                        className={`flex h-8 w-8 items-center justify-center rounded-sm text-sm font-black ${
                           idx === 0 ? "bg-amber-400 text-slate-950" : "bg-slate-800 text-slate-300"
                         }`}
                       >

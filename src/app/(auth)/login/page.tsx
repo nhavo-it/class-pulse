@@ -2,10 +2,9 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowLeft, ShieldCheck, Zap } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import { isDemoMode } from "@/lib/supabase/env";
 
 function GoogleIcon() {
   return (
@@ -31,7 +30,6 @@ function GoogleIcon() {
 }
 
 function TeacherGoogleLoginInner() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get("next") || "/dashboard";
   const oauthError = searchParams.get("error");
@@ -40,20 +38,15 @@ function TeacherGoogleLoginInner() {
     oauthError ? "Đăng nhập Google không thành công. Vui lòng thử lại." : null
   );
 
-  const demo = isDemoMode();
-
   const handleGoogleSignIn = async () => {
     setError(null);
     setLoading(true);
 
-    if (demo) {
-      router.push("/dashboard");
-      return;
-    }
-
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
-      setError("Chưa cấu hình biến môi trường Supabase.");
+      setError(
+        "Hệ thống chưa cấu hình Supabase Auth (NEXT_PUBLIC_SUPABASE_URL & NEXT_PUBLIC_SUPABASE_ANON_KEY). Vui lòng cấu hình biến môi trường để đăng nhập Google."
+      );
       setLoading(false);
       return;
     }
@@ -76,11 +69,11 @@ function TeacherGoogleLoginInner() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-slate-950 px-6 py-6 text-slate-50">
-      <div className="mx-auto flex w-full max-w-md items-center justify-between">
+    <div className="flex min-h-dvh w-full flex-col bg-slate-950 text-slate-50">
+      <header className="flex w-full items-center justify-between border-b border-slate-800/70 px-6 py-4 lg:px-12">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-medium text-slate-400 hover:bg-slate-900 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-2 text-sm font-medium text-slate-400 hover:bg-slate-900 hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           Trang chủ
@@ -89,23 +82,24 @@ function TeacherGoogleLoginInner() {
           <Zap className="h-4 w-4 text-indigo-400" />
           ClassPulse
         </div>
-      </div>
+      </header>
 
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-8 text-center shadow-2xl">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 shadow-lg shadow-indigo-500/25">
-            <Zap className="h-7 w-7 text-white" />
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-10">
+        <div className="rounded-sm border border-slate-800 bg-slate-900/90 p-8 text-center shadow-2xl">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm bg-gradient-to-br from-indigo-500 to-sky-500 shadow-lg shadow-indigo-500/20">
+            <Zap className="h-6 w-6 text-white" />
           </div>
 
           <h1 className="mt-5 text-2xl font-extrabold text-white">
             Đăng nhập Giáo viên
           </h1>
           <p className="mt-2 text-sm text-slate-400">
-            Sử dụng tài khoản Google để tạo phòng học, lưu bộ đề Quiz và điều khiển màn hình chiếu.
+            Giáo viên cần đăng nhập bằng tài khoản Google để tạo phòng học và sử dụng các công cụ
+            giảng dạy.
           </p>
 
           {error && (
-            <div className="mt-5 flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-left text-xs text-rose-300">
+            <div className="mt-5 flex items-start gap-2 rounded-sm border border-rose-500/30 bg-rose-500/10 p-3.5 text-left text-xs text-rose-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -115,21 +109,15 @@ function TeacherGoogleLoginInner() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="mt-7 flex min-h-[54px] w-full items-center justify-center gap-3 rounded-2xl bg-white px-5 py-3.5 text-base font-bold text-slate-900 shadow-lg transition hover:bg-slate-100 active:scale-[0.98] disabled:opacity-60"
+            className="mt-7 flex min-h-[52px] w-full items-center justify-center gap-3 rounded-sm bg-white px-5 py-3 text-base font-bold text-slate-900 shadow-lg transition hover:bg-slate-100 active:scale-[0.98] disabled:opacity-60"
           >
             <GoogleIcon />
-            <span>
-              {loading
-                ? "Đang chuyển sang Google..."
-                : demo
-                ? "Vào Dashboard (Chế độ Demo)"
-                : "Tiếp tục với Google"}
-            </span>
+            <span>{loading ? "Đang chuyển sang Google..." : "Tiếp tục với Google"}</span>
           </button>
 
           <div className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500">
             <ShieldCheck className="h-4 w-4 text-emerald-500" />
-            <span>Chỉ hỗ trợ Google OAuth — không cần tạo mật khẩu mới</span>
+            <span>Chỉ hỗ trợ đăng nhập bằng tài khoản Google</span>
           </div>
 
           <div className="mt-6 border-t border-slate-800 pt-5 text-xs text-slate-400">
